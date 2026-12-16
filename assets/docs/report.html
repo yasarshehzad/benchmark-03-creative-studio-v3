@@ -2,7 +2,7 @@
 <title>Benchmark Report 03 — Benchmark 03</title><link rel="stylesheet" href="docs.css"></head><body>
 <header class="doc-top"><a href="../../index.html#evidence">← Benchmark 03</a><span>EVIDENCE LIBRARY</span></header>
 <main class="doc-page"><p class="doc-kicker">FINAL REPORT</p><h1>Benchmark Report 03</h1><article class="md"><h1>Benchmark 03 — Creative Excellence</h1>
-<p><strong>Autonomous Creative Studio · MARGINE · CALA LUME · AUBE</strong> <strong>Model:</strong> <code>opencode-go/deepseek-v4.1-flash</code> (existing OpenCode Go subscription, pinned) <strong>Run:</strong> started 2026-12-16 02:07:01 UTC · report cut-off 2026-12-16 04:45 UTC (≈2 h 38 min elapsed; 4-hour target, 6-hour hard cap 08:07 UTC) <strong>Workspace:</strong> <code>deepseek-1214-creative-studio-03</code> on the external SSD <strong>Live showcase:</strong> https://yasarshehzad.github.io/benchmark-03-creative-studio-v3/ (new repo, published after this report was compiled; see final verification section)</p>
+<p><strong>Autonomous Creative Studio · MARGINE · CALA LUME · AUBE</strong> <strong>Model:</strong> <code>opencode-go/deepseek-v4.1-flash</code> (existing OpenCode Go subscription, pinned) <strong>Run:</strong> started 2026-12-16 02:07:01 UTC · report compiled 04:45 UTC, live verification appended 04:53 UTC (≈2 h 46 min elapsed; inside 4-hour target, 6-hour hard cap 08:07 UTC) <strong>Workspace:</strong> <code>deepseek-1214-creative-studio-03</code> on the external SSD <strong>Live showcase:</strong> https://yasarshehzad.github.io/benchmark-03-creative-studio-v3/ (new repo, commit <code>5369872</code>; live verification in §12)</p>
 <hr>
 <h2>1. Executive summary — the result stated first</h2>
 <p>Benchmark 03 rebuilt all three projects to V3, ran research, multiple prototypes and refinement rounds, used fresh blind critics on neutral shuffled packs, fixed what they found, verified the work technically, and published a new comparative showcase. <strong>It did not reach the aspirational 90% target in blind critic scores, and it does not claim owner acceptance.</strong></p>
@@ -111,5 +111,16 @@
 <li><strong>Infra integration:</strong> review the five patches in <code>infrastructure/patches/</code> and merge deliberately in their own repos if accepted; nothing was merged here.</li>
 </ol>
 <hr>
-<p><em>Compiled by the Benchmark 03 producer (OpenCode / <code>opencode-go/deepseek-v4.1-flash</code>). All numerical claims are traceable to files in this workspace; the live-site verification section below is appended after publication.</em></p></article>
+<p><em>Compiled by the Benchmark 03 producer (OpenCode / <code>opencode-go/deepseek-v4.1-flash</code>). All numerical claims are traceable to files in this workspace; live-site verification is in §12.</em></p>
+<hr>
+<h2>12. Live publication verification (04:52 UTC)</h2>
+<ul>
+<li><strong>Repository:</strong> new public repo <code>yasarshehzad/benchmark-03-creative-studio-v3</code> (initial commit <code>5369872</code>, 282 tracked files, 273 MB). No Benchmark 01/02 or other existing repository was modified.</li>
+<li><strong>Pages:</strong> enabled from <code>main</code> / root; first live <code>HTTP 200</code> at <strong>2026-12-16 04:50:51 UTC</strong>; <code>gh api .../pages</code> reported <code>status: built</code>.</li>
+<li><strong>Showcase live QA</strong> (<code>infrastructure/scripts/qa-web.mjs</code> against <code>https://yasarshehzad.github.io/benchmark-03-creative-studio-v3/</code>): passed at <strong>1440×900</strong> and <strong>390×844</strong> — status 200, 1 <code>h1</code>, no horizontal overflow, 0 console errors, 0 page errors, 0 failed requests, 0 broken images, 0 images without alt.</li>
+<li><strong>Live sub-sites checked in Chrome:</strong> <code>/margine/</code> returns 200, title “MARGINE — The Hour Between · Studio di architettura, Palermo / Lisbona”, 0 console/page errors, no failed requests, desktop width 1440 with no overflow; <code>/cala-lume/</code> returns 200, title “Cala Lume — One hour before the passeggiata”, WebGL canvas present after load, 0 console/page errors, no failed requests. Screenshots: <code>showcase-v3/screenshots/live/live-{showcase,margine,cala}.png</code>; QA JSON/LOG beside them.</li>
+<li><strong>Asset checks:</strong> <code>/assets/videos/aube-v3-final.mp4</code>, <code>cala-v3-walkthrough.mp4</code>, <code>margine-v3-interaction.mp4</code>, <code>/assets/docs/report.html</code> and <code>/assets/docs/critics/aube-postfix-critic-2.html</code> all return HTTP 200 with expected content types.</li>
+<li><strong>Publication hygiene:</strong> publish tree excludes build scripts, <code>node_modules</code>, logs, screenshots and source maps; <code>.nojekyll</code> included; credential/private-path scan clean after sanitizing sanitized docs and the MARGINE README. The final report/docs commit is pushed after this section was appended and pages rebuilt; live recheck performed before handoff.</li>
+</ul>
+<p><em>End of report.</em></p></article>
 <footer class="doc-foot"><a href="../../index.html#evidence">Back to the showcase</a> · Benchmark 03 · 16 Dec 2026</footer></main></body></html>
