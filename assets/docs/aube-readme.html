@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUBE V3 — final film dossier — Benchmark 03</title><link rel="stylesheet" href="docs.css"></head><body>
+<header class="doc-top"><a href="../../index.html#evidence">← Benchmark 03</a><span>EVIDENCE LIBRARY</span></header>
+<main class="doc-page"><p class="doc-kicker">PROJECT DOSSIER</p><h1>AUBE V3 — final film dossier</h1><article class="md"><h1>AUBE — final film dossier (V3)</h1>
+<p><strong>Film:</strong> <em>Minuit 01 — Ce qui reste.</em> <strong>Delivery:</strong> <code>renders/AUBE_Minuit01_CeQuiReste_1080p.mp4</code> — 1920×1080, 24 fps, 624 frames, 26.000 s, H.264 High + AAC 256 kbps 48 kHz stereo, 33,901,652 bytes. <strong>Technical QA:</strong> <code>logs/final-verify.json</code> — resolution, fps and duration pass; 0 black segments; 0 freeze segments. <strong>Storyboard / shot map:</strong> <code>storyboard/STORYBOARD.md</code>.</p>
+<h2>Creative summary</h2>
+<p>A fictional Parisian atelier (AUBE) launches <strong>Minuit 01</strong>, a lamp whose ribbed brass ring is a lens that holds the last light of the day. The film moves through six register changes in 26 seconds: sunlit room → astrolabe orbit and ring ignition → amber-glass macro → paper/ink-blue graphic passage → blue-hour room payoff → AUBE lockup where the physical brass ring becomes the “O”. Visual system: ink-blue, neutral travertine, satin brass, honey-amber glass, paper. Type: Archivo, Newsreader Italic, IBM Plex Mono. Sound: original non-musical Node DSP design.</p>
+<h2>Final refinement (after blind pass 1)</h2>
+<p>Both pass-1 critics ranked V2 above V3 and named the same two failures. The producer reworked them before delivery:</p>
+<ul>
+<li><strong>Macro (S3):</strong> re-lit with an emissive honey card behind the lens (hidden from transmission), warmer volume absorption, clearer refractive layers, satin brass; re-rendered 102 frames (<code>plates/s3</code>, <code>logs/macro_r2_*</code>).</li>
+<li><strong>Graphic interlude (S4):</strong> removed the black 2500 K odometer and illustrated dial; rebuilt as a paper → ink-blue ring/lens with refracted “MINUIT 01” → understated 2700→2100 K rail → paper full phrase → amber wipe. 120 frames in the final assembly.</li>
+<li>Re-assembled 624 plates and remuxed the soundtrack.</li>
+</ul>
+<h2>Pipeline (all local, no paid APIs)</h2>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Tool</th><th>Files</th></tr></thead><tbody><tr><td>Room plates (S1, S2, S5, S6)</td><td>Blender 5.2.5 LTS / Cycles Metal + OIDN</td><td><code>scripts/room_scene.py</code>, <code>plates/s1,s2,s5,s6</code></td></tr><tr><td>Macro plates (S3)</td><td>Blender 5.2.5 LTS / Cycles Metal + OIDN</td><td><code>scripts/macro_scene.py</code>, <code>plates/s3</code></td></tr><tr><td>Graphic/typing/lockup</td><td>Remotion 4.0.550 + React 19 + system Chrome 159</td><td><code>src/Film.tsx</code>, <code>public/plates.mp4</code></td></tr><tr><td>Sound</td><td>Pure Node DSP</td><td><code>scripts/sound_design_v3.mjs</code> → <code>audio/aube_sound_v3.wav</code></td></tr><tr><td>Assembly / mux / QA</td><td><code>assemble_final.sh</code>, ffmpeg 9.0.2, <code>verify_media.py</code></td><td><code>logs/final-verify.json</code></td></tr><tr><td>Audio audition</td><td>earshot local DSP (no cloud, no Gemini upload)</td><td><code>logs/earshot_sheet.png</code>, <code>earshot_critique_r2.json</code></td></tr></tbody></table></div>
+<h2>Provenance &amp; limits</h2>
+<ul>
+<li>Every pixel and sample is original to this project. No stock footage, no generated imagery, no sampled audio, no music.</li>
+<li>Glass uses emission/absorption layers rather than spectral caustics; the macro lens is a hero object, not a CAD-exact copy of the room lamp.</li>
+<li>Sound measured −15.5 LUFS, −0.2 dBTP decoded, LRA 8.9 with 50% of cuts landing an onset within 1 frame; earshot’s automated scorecard still rates it “needs work” for synthetic timbre and low music presence. <strong>No human listening test was done</strong> — owner audition requested.</li>
+<li>Blind critics evaluated stills only. Their scores and disagreements are in <code>production/scores.json</code>, <code>research/critiques/</code> and the showcase.</li>
+</ul>
+<h2>Prototypes</h2>
+<p>Three standalone 6.5–7.0 s prototypes tested the motion language before production: <code>../prototypes/p1-material</code> (material choreography), <code>p2-spatial</code> (orbit + match-cut spatial choreography), <code>p3-graphic</code> (kinetic type + ring-aperture graphic integration). Each folder has its own README, source and contact sheet.</p></article>
+<footer class="doc-foot"><a href="../../index.html#evidence">Back to the showcase</a> · Benchmark 03 · 16 Dec 2026</footer></main></body></html>

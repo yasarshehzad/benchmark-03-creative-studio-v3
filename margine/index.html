@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MARGINE — The Hour Between · Studio di architettura, Palermo / Lisbona</title>
+  <meta name="description" content="MARGINE is a small architecture practice between Palermo and Lisbon. Four works, one element: public rooms, bathhouses and quiet houses that treat the Mediterranean edge as a place to gather.">
+  <meta name="theme-color" content="#F1ECE2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2311201E'/%3E%3Cpath d='M13 45V22l9.5 11L32 22l9.5 11L51 22v23' fill='none' stroke='%23F1ECE2' stroke-width='3.5'/%3E%3Crect x='13' y='49' width='12' height='4' fill='%23C55A32'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/Fraunces.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ══════════ MASTHEAD ══════════ -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-in">
+      <a class="brand" href="#top" aria-label="MARGINE — back to the top">
+        <span class="brand-word">Margine</span>
+        <span class="brand-sub">Studio di architettura <span class="brand-dot" aria-hidden="true">·</span> Palermo / Lisbona</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#folio" data-nav="folio">Folio</a>
+        <a href="#tidal" data-nav="tidal">Tidal Section</a>
+        <a href="#practice" data-nav="practice">Practice</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+        <a class="nav-mail" href="mailto:studio@margine.archi">studio@margine.archi</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="menu-btn-label">Menu</span>
+        <span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════ MOBILE MENU ══════════ -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true" inert>
+    <div class="mm-top">
+      <span class="brand brand--light"><span class="brand-word">Margine</span><span class="brand-sub">Palermo / Lisbona</span></span>
+      <button class="mm-close" id="menuClose" type="button">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <nav class="mm-nav" aria-label="Mobile">
+      <a href="#folio" data-mm><span class="mm-no">01</span><span class="mm-title">Folio</span><span class="mm-sub">Four works, one element</span></a>
+      <a href="#hours" data-mm><span class="mm-no">02</span><span class="mm-title">One room, four hours</span><span class="mm-sub">Casa Anfora through a day</span></a>
+      <a href="#tidal" data-mm><span class="mm-no">03</span><span class="mm-title">Tidal Section</span><span class="mm-sub">A room that agrees with the sea</span></a>
+      <a href="#practice" data-mm><span class="mm-no">04</span><span class="mm-title">Practice</span><span class="mm-sub">Palermo &amp; Lisboa</span></a>
+      <a href="#contact" data-mm><span class="mm-no">05</span><span class="mm-title">Contact</span><span class="mm-sub">Write to us</span></a>
+    </nav>
+    <div class="mm-foot">
+      <a href="mailto:studio@margine.archi">studio@margine.archi</a>
+      <p>Via Butera 28, Palermo · Rua da Boavista 61, Lisboa</p>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ══════════ HERO — THE HOUR BETWEEN ══════════ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-rail">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="kicker-rule" aria-hidden="true"></span>Palermo / Lisbona <span class="kicker-dot" aria-hidden="true">·</span> Est. 2014</p>
+          <h1 class="dsp" id="hero-title">Architecture begins where one thing meets <span class="h1-accent">another.</span></h1>
+          <p class="hero-lede">We design public rooms, bathhouses and quiet houses along the Mediterranean — places that treat the edge as a place to gather, not a line to defend.</p>
+          <div class="hero-actions">
+            <a class="btn btn--ink" href="#folio">See the folio <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+            <a class="text-link" href="#tidal">Tidal Section <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="hero-tide" aria-label="Tide datum control">
+          <div class="tide-head">
+            <label for="heroTide">Tide datum <span class="tide-place">— Casa Anfora, Favignana</span></label>
+            <output class="tide-readout" id="heroTideOut" for="heroTide">TIDE DATUM +0.80 M</output>
+          </div>
+          <p class="tide-status" id="heroTideStatus"><b>The threshold holds.</b> The lower step is under water; the vaults stay dry.</p>
+          <div class="tide-range">
+            <input id="heroTide" type="range" min="-0.40" max="2.10" step="0.05" value="0.80" aria-valuetext="Plus 0.80 metres. The threshold holds.">
+            <div class="tide-scale" aria-hidden="true"><span>−0.40 low</span><span>±0.00</span><span>+1.00</span><span>+2.10 equinox</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-plate" id="heroPlate" aria-label="Casa Anfora, Favignana. Drag up or down on the photograph to move the tide datum.">
+        <div class="hero-media">
+          <img src="assets/img/hero.jpg" alt="Casa Anfora, a limestone bathhouse with three deep arches and a long reflecting pool on Favignana, in warm evening light" width="2400" height="1350" fetchpriority="high">
+        </div>
+        <div class="tide-water" id="heroWater" aria-hidden="true"></div>
+        <div class="tide-datum" id="heroDatum" aria-hidden="true"></div>
+        <div class="tide-datum-tag" id="heroDatumTag" aria-hidden="true">TIDE DATUM +0.80 M</div>
+        <div class="tide-handle" id="heroHandle" aria-hidden="true"><i></i><i></i></div>
+        <div class="plate-tag"><span class="plate-tag-dot" aria-hidden="true"></span>Casa Anfora <span class="plate-tag-sep" aria-hidden="true">·</span> Favignana</div>
+      </div>
+    </section>
+
+    <!-- ══════════ FOLIO ══════════ -->
+    <section class="section folio" id="folio" data-section="folio" aria-labelledby="folio-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <div class="sec-head-left">
+            <p class="sec-ref">Folio <span aria-hidden="true">·</span> 01</p>
+            <h2 class="sec-title dsp" id="folio-title">Four works,<br>one element.</h2>
+          </div>
+          <div class="sec-head-right">
+            <p class="sec-intro">Each project starts with the same question: what happens in the hour when two conditions meet? A wall and a tide. A market and a street. A room and the weather. We build the place where they touch.</p>
+            <p class="folio-total"><span class="mono">08 PLATES</span><span class="folio-total-sep" aria-hidden="true"></span><span>2024 — 2026</span></p>
+          </div>
+        </header>
+
+        <div class="folio-layout">
+          <aside class="folio-aside" aria-label="Folio index">
+            <div class="folio-aside-sticky">
+              <p class="folio-count" aria-hidden="true"><span class="dsp" id="folioCurrent">01</span><span class="folio-of">/ 04</span></p>
+              <ol class="folio-index" id="folioIndex">
+                <li><a href="#work-casa-anfora" data-folio="casa-anfora" class="on"><span class="fi-no mono">01</span><span class="fi-body"><span class="fi-title">Casa Anfora</span><span class="fi-meta">Favignana, Sicily · 2026</span></span></a></li>
+                <li><a href="#work-soglia-civica" data-folio="soglia-civica"><span class="fi-no mono">02</span><span class="fi-body"><span class="fi-title">Soglia Civica</span><span class="fi-meta">Palermo, Sicily · 2025</span></span></a></li>
+                <li><a href="#work-stanza-del-vento" data-folio="stanza-del-vento"><span class="fi-no mono">03</span><span class="fi-body"><span class="fi-title">Stanza del Vento</span><span class="fi-meta">Pantelleria, Sicily · 2024</span></span></a></li>
+                <li><a href="#work-corte-salina" data-folio="corte-salina"><span class="fi-no mono">04</span><span class="fi-body"><span class="fi-title">Corte Salina</span><span class="fi-meta">Favignana, Sicily · 2024</span></span></a></li>
+              </ol>
+              <div class="folio-aside-foot">
+                <span class="hairline" aria-hidden="true"></span>
+                <p>Plates are grouped as chapters. Open any chapter as a book spread.</p>
+                <button class="text-btn" id="asideOpen" type="button" data-open="casa-anfora" data-plate="0">Open chapter <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="folio-works" id="folioWorks">
+
+            <!-- Work 01 — Casa Anfora -->
+            <article class="work reveal" id="work-casa-anfora" data-work="casa-anfora">
+              <header class="work-head">
+                <span class="work-no dsp" aria-hidden="true">01</span>
+                <div class="work-title-wrap">
+                  <h3 class="work-title dsp">Casa Anfora</h3>
+                  <p class="work-sub dsp">A bathhouse that lets the sea decide.</p>
+                </div>
+                <p class="work-meta">Favignana, Sicily<br>2026 · Public bathhouse<br>&amp; tidal rooms</p>
+              </header>
+              <figure class="work-figure">
+                <button class="plate-btn" type="button" data-open="casa-anfora" data-plate="0" aria-label="Open Casa Anfora dossier at plate 1 of 3: south loggia and reflecting pool">
+                  <img class="reveal-img" src="assets/img/hero.jpg" alt="Casa Anfora's limestone loggia and reflecting pool at golden hour, Favignana" width="2400" height="1350" loading="lazy">
+                </button>
+                <figcaption class="plate-caption">
+                  <span><span class="mono">PL. 01</span> South loggia and reflecting pool at golden hour.</span>
+                  <span class="pc-right">View dossier <span aria-hidden="true">↗</span></span>
+                </figcaption>
+              </figure>
+              <div class="work-extra">
+                <figure class="work-figure work-figure--small">
+                  <button class="plate-btn" type="button" data-open="casa-anfora" data-plate="1" aria-label="Open Casa Anfora dossier at plate 2 of 3: the vaulted lower bath">
+                    <img class="reveal-img" src="assets/img/casa-bath.jpg" alt="The vaulted lower bath at Casa Anfora, half-lit by a shaft of sun through an arched window" width="1800" height="1200" loading="lazy">
+                  </button>
+                  <figcaption class="plate-caption">
+                    <span><span class="mono">PL. 02</span> The lower bath, looking east.</span>
+                  </figcaption>
+                </figure>
+                <blockquote class="work-quote reveal">
+                  <p class="dsp">“Nothing here is defended. The building is drawn as a threshold, measured in metres of tide.”</p>
+                  <cite>— From the project notebook</cite>
+                </blockquote>
+              </div>
+            </article>
+
+            <!-- Work 02 — Soglia Civica -->
+            <article class="work reveal" id="work-soglia-civica" data-work="soglia-civica">
+              <header class="work-head">
+                <span class="work-no dsp" aria-hidden="true">02</span>
+                <div class="work-title-wrap">
+                  <h3 class="work-title dsp">Soglia Civica</h3>
+                  <p class="work-sub dsp">A market hall that behaves like a shaded street.</p>
+                </div>
+                <p class="work-meta">Palermo, Sicily<br>2025 · Civic market hall<br>&amp; stepped plaza</p>
+              </header>
+              <figure class="work-figure">
+                <button class="plate-btn" type="button" data-open="soglia-civica" data-plate="0" aria-label="Open Soglia Civica dossier at plate 1 of 2: terracotta fin screen at dusk">
+                  <img class="reveal-img" src="assets/img/soglia.jpg" alt="Soglia Civica market hall in Palermo: terracotta fins, a deep arched portal and broad public steps at dusk" width="1800" height="1200" loading="lazy">
+                </button>
+                <figcaption class="plate-caption">
+                  <span><span class="mono">PL. 04</span> Terracotta fin screen and public stair at dusk.</span>
+                  <span class="pc-right">View dossier <span aria-hidden="true">↗</span></span>
+                </figcaption>
+              </figure>
+              <div class="work-extra">
+                <figure class="work-figure work-figure--small">
+                  <button class="plate-btn" type="button" data-open="soglia-civica" data-plate="1" aria-label="Open Soglia Civica dossier at plate 2 of 2: fin screen detail">
+                    <img class="reveal-img" src="assets/img/soglia-interior.jpg" alt="Close detail of Soglia Civica's terracotta fin screen and arched entrance with hanging lamps" width="1800" height="1200" loading="lazy">
+                  </button>
+                  <figcaption class="plate-caption">
+                    <span><span class="mono">PL. 05</span> The fin screen at close range, evening light.</span>
+                  </figcaption>
+                </figure>
+                <blockquote class="work-quote reveal">
+                  <p class="dsp">“The threshold is the architecture: neither street nor interior, and it belongs to everyone.”</p>
+                  <cite>— Soglia Civica, competition note</cite>
+                </blockquote>
+              </div>
+            </article>
+
+            <!-- Work 03 — Stanza del Vento -->
+            <article class="work reveal" id="work-stanza-del-vento" data-work="stanza-del-vento">
+              <header class="work-head">
+                <span class="work-no dsp" aria-hidden="true">03</span>
+                <div class="work-title-wrap">
+                  <h3 class="work-title dsp">Stanza del Vento</h3>
+                  <p class="work-sub dsp">One dark room. One round window. The whole weather.</p>
+                </div>
+                <p class="work-meta">Pantelleria, Sicily<br>2024 · Cliff belvedere<br>&amp; sea room</p>
+              </header>
+              <figure class="work-figure">
+                <button class="plate-btn" type="button" data-open="stanza-del-vento" data-plate="0" aria-label="Open Stanza del Vento dossier: the oculus at last light">
+                  <img class="reveal-img" src="assets/img/stanza.jpg" alt="Stanza del Vento in Pantelleria: a dark volcanic stone room with a large round oculus framing the last light over the sea" width="1800" height="1200" loading="lazy">
+                </button>
+                <figcaption class="plate-caption">
+                  <span><span class="mono">PL. 06</span> The oculus at last light, with a sail on the horizon.</span>
+                  <span class="pc-right">View dossier <span aria-hidden="true">↗</span></span>
+                </figcaption>
+              </figure>
+              <div class="work-extra work-extra--single">
+                <blockquote class="work-quote reveal">
+                  <p class="dsp">“The dark stone makes a camera of the room: sea, sun and a passing sail are framed for an hour, then released.”</p>
+                  <cite>— Stanza del Vento, built 2024</cite>
+                </blockquote>
+                <dl class="work-numbers reveal">
+                  <div><dt>Oculus</dt><dd class="dsp">4.4 <small>m</small></dd></div>
+                  <div><dt>Floor area</dt><dd class="dsp">95 <small>m²</small></dd></div>
+                  <div><dt>Material</dt><dd class="dsp">Tuff <small>&amp; bronze</small></dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- Work 04 — Corte Salina -->
+            <article class="work reveal" id="work-corte-salina" data-work="corte-salina">
+              <header class="work-head">
+                <span class="work-no dsp" aria-hidden="true">04</span>
+                <div class="work-title-wrap">
+                  <h3 class="work-title dsp">Corte Salina</h3>
+                  <p class="work-sub dsp">A white room that keeps the afternoon.</p>
+                </div>
+                <p class="work-meta">Favignana, Sicily<br>2024 · Courtyard house<br>&amp; summer kitchen</p>
+              </header>
+              <figure class="work-figure">
+                <button class="plate-btn" type="button" data-open="corte-salina" data-plate="0" aria-label="Open Corte Salina dossier at plate 1 of 2: the courtyard and plunge pool">
+                  <img class="reveal-img" src="assets/img/corte.jpg" alt="Corte Salina's whitewashed courtyard with a strip of plunge pool, a cobalt-blue arched door, striped awning and citrus trees" width="1800" height="1200" loading="lazy">
+                </button>
+                <figcaption class="plate-caption">
+                  <span><span class="mono">PL. 07</span> Plunge pool and cobalt door in the afternoon.</span>
+                  <span class="pc-right">View dossier <span aria-hidden="true">↗</span></span>
+                </figcaption>
+              </figure>
+              <div class="work-extra">
+                <figure class="work-figure work-figure--small">
+                  <button class="plate-btn" type="button" data-open="corte-salina" data-plate="1" aria-label="Open Corte Salina dossier at plate 2 of 2: courtyard detail">
+                    <img class="reveal-img" src="assets/img/salina-detail.jpg" alt="Closer view of Corte Salina's courtyard: citrus trees in pots, striped awning, cobalt tiles and the edge of the pool" width="1800" height="1200" loading="lazy">
+                  </button>
+                  <figcaption class="plate-caption">
+                    <span><span class="mono">PL. 08</span> Shade kept as a building material.</span>
+                  </figcaption>
+                </figure>
+                <blockquote class="work-quote reveal">
+                  <p class="dsp">“Shade is treated as a building material, measured and placed on the drawing like stone.”</p>
+                  <cite>— Corte Salina, site notes</cite>
+                </blockquote>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ ONE ROOM, FOUR HOURS ══════════ -->
+    <section class="hours" id="hours" aria-labelledby="hours-title">
+      <div class="wrap">
+        <div class="hours-grid">
+          <div class="hours-copy reveal">
+            <p class="sec-ref">Interlude <span aria-hidden="true">·</span> Casa Anfora</p>
+            <h2 class="hours-title dsp" id="hours-title">One room,<br>four hours.</h2>
+            <p class="hours-intro">The lower bath, the same vault, four times in a single day. Nothing is added and nothing is taken away; the light and the people do all the changing. Drag the hour, or choose a time.</p>
+            <div class="hours-readout">
+              <output class="hour-clock dsp" id="hourClock" for="hourRange">07:10</output>
+              <div class="hour-state">
+                <p class="hour-caption dsp" id="hourCaption">First light. The water is still clean enough to read the floor.</p>
+                <p class="hour-mood" id="hourMood">Morning · low sun, empty room</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hours-stage-wrap reveal">
+            <div class="hours-stage" id="hoursStage">
+              <img class="hour-img on" data-hour="0" src="assets/img/hours/0710.jpg" alt="Casa Anfora's lower bath at 07:10, pale morning light entering through the arched windows" width="1800" height="1200" loading="lazy">
+              <img class="hour-img" data-hour="1" src="assets/img/hours/1300.jpg" alt="Casa Anfora's lower bath at 13:00, bright noon light and deep reflections in the water" width="1800" height="1200" loading="lazy" aria-hidden="true">
+              <img class="hour-img" data-hour="2" src="assets/img/hours/1840.jpg" alt="Casa Anfora's lower bath at 18:40, a warm amber glow as low sun fills the vault" width="1800" height="1200" loading="lazy" aria-hidden="true">
+              <img class="hour-img" data-hour="3" src="assets/img/hours/2115.jpg" alt="Casa Anfora's lower bath at 21:15, deep blue dusk with a faint warm light from the doorway" width="1800" height="1200" loading="lazy" aria-hidden="true">
+              <div class="hours-badge"><span class="plate-tag-dot" aria-hidden="true"></span>Casa Anfora <span class="plate-tag-sep" aria-hidden="true">·</span> Lower bath</div>
+            </div>
+            <div class="hour-rail">
+              <div class="hour-track" aria-hidden="true"><span class="hour-progress" id="hourProgress"></span></div>
+              <div class="hour-range-wrap">
+                <input class="hour-range" id="hourRange" type="range" min="0" max="300" step="1" value="0" aria-label="Hour of day, from 07:10 to 21:15">
+              </div>
+              <div class="hour-stops" role="group" aria-label="Choose a time">
+                <button class="hour-stop on" type="button" data-hour-btn="0" aria-pressed="true">07:10</button>
+                <button class="hour-stop" type="button" data-hour-btn="1" aria-pressed="false">13:00</button>
+                <button class="hour-stop" type="button" data-hour-btn="2" aria-pressed="false">18:40</button>
+                <button class="hour-stop" type="button" data-hour-btn="3" aria-pressed="false">21:15</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TIDAL SECTION ══════════ -->
+    <section class="section tidal" id="tidal" data-section="tidal" aria-labelledby="tidal-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--tight reveal">
+          <div class="sec-head-left">
+            <p class="sec-ref">Field study <span aria-hidden="true">·</span> 02</p>
+            <h2 class="sec-title dsp" id="tidal-title">A room that agrees<br>with the sea.</h2>
+          </div>
+          <div class="sec-head-right">
+            <p class="sec-intro">Casa Anfora is drawn at 1:100 as a section through its tidal rooms. Move the tide and watch the water find the lower loggia: the building keeps its footing, and changes its mind about the ground floor.</p>
+          </div>
+        </header>
+
+        <div class="sheet-frame reveal" id="tidalSheet">
+          <div class="sheet-drawing">
+            <div class="sheet-meta">
+              <span>Section A—A <span class="sheet-dot" aria-hidden="true">·</span> Casa Anfora, Favignana</span>
+              <span class="mono">1:100 <span aria-hidden="true">/</span> METRES</span>
+            </div>
+
+            <div class="sheet-scroll" tabindex="0" role="region" aria-label="Tidal section drawing. On small screens, scroll sideways to pan.">
+            <svg class="section-svg" viewBox="0 0 1000 640" role="img" aria-labelledby="sectionSvgTitle sectionSvgDesc">
+              <title id="sectionSvgTitle">Section through Casa Anfora at one to one hundred</title>
+              <desc id="sectionSvgDesc">A two-storey bathhouse cut through three vaulted tidal bays, an upper refectory, a planted roof garden and a reef stair descending to the sea. Translucent sea-glass water rises inside the lower rooms, and a terracotta band marks the sea-gate threshold.</desc>
+              <defs>
+                <pattern id="sGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M20 0H0V20" fill="none" stroke="#11201E" stroke-opacity=".055" stroke-width="1"/>
+                </pattern>
+                <pattern id="sHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#11201E" stroke-opacity=".44" stroke-width="1.1"/>
+                </pattern>
+                <pattern id="sHatchSoft" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="7" stroke="#11201E" stroke-opacity=".24" stroke-width="1"/>
+                </pattern>
+                <pattern id="sOxideHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#C55A32" stroke-opacity=".62" stroke-width="1.2"/>
+                </pattern>
+                <pattern id="sWater" width="14" height="11" patternUnits="userSpaceOnUse">
+                  <rect width="14" height="11" fill="#1B6662" fill-opacity=".33"/>
+                  <line x1="0" y1="10" x2="14" y2="10" stroke="#F1ECE2" stroke-opacity=".26" stroke-width="1"/>
+                </pattern>
+                <clipPath id="sWaterClip">
+                  <path d="M0 270 H190 V453 H214 V343 H900 V548 H214 V620 H0 Z"/>
+                </clipPath>
+                <g id="sFigure">
+                  <circle cx="0" cy="-37" r="4.6" fill="#11201E"/>
+                  <path d="M-5 -31 C-5 -33 -3 -34.5 0 -34.5 C3 -34.5 5 -33 5 -31 L5 -18 L8.5 -1 L4.4 -1 L1 -14 L0 -14 L-1 -1 L-5.2 -1 L-2 -18 Z" fill="#11201E"/>
+                </g>
+              </defs>
+
+              <!-- drawing ground -->
+              <rect x="0" y="0" width="1000" height="640" fill="url(#sGrid)"/>
+
+              <!-- right terrace ground -->
+              <rect x="930" y="520" width="70" height="120" fill="#E3DAC9"/>
+              <rect x="930" y="520" width="70" height="120" fill="url(#sHatchSoft)"/>
+              <line x1="930" y1="520" x2="1000" y2="520" stroke="#11201E" stroke-width="2"/>
+
+              <!-- quay + reef stair poche -->
+              <path d="M0 453 H58 V465 H80 V477 H102 V489 H124 V501 H146 V513 H168 V538 H190 V620 H0 Z" fill="#E6DECD"/>
+              <path d="M0 453 H58 V465 H80 V477 H102 V489 H124 V501 H146 V513 H168 V538 H190 V620 H0 Z" fill="url(#sHatchSoft)"/>
+              <path d="M0 453 H58 V465 H80 V477 H102 V489 H124 V501 H146 V513 H168 V538 H190" fill="none" stroke="#11201E" stroke-width="2"/>
+
+              <!-- water, clipped to sea, gate + lower interior -->
+              <g clip-path="url(#sWaterClip)">
+                <rect id="svgWater" x="0" y="453" width="1000" height="190" fill="url(#sWater)"/>
+                <line id="svgDatum" x1="0" x2="1000" y1="453" y2="453" stroke="#0E4F4C" stroke-width="1.6"/>
+              </g>
+
+              <!-- threshold zone -->
+              <g aria-hidden="true">
+                <rect x="174" y="453" width="76" height="95" fill="#C55A32" fill-opacity=".13"/>
+                <rect x="174" y="453" width="76" height="95" fill="url(#sOxideHatch)"/>
+                <line x1="160" y1="453" x2="268" y2="453" stroke="#C55A32" stroke-width="1.6" stroke-dasharray="7 4"/>
+              </g>
+
+              <!-- foundation + slabs -->
+              <rect x="430" y="542" width="500" height="24" fill="#E9E1D3"/>
+              <rect x="430" y="542" width="500" height="24" fill="url(#sHatch)"/>
+              <rect x="430" y="542" width="500" height="24" fill="none" stroke="#11201E" stroke-width="2"/>
+              <rect x="190" y="548" width="240" height="18" fill="#E9E1D3"/>
+              <rect x="190" y="548" width="240" height="18" fill="url(#sHatch)"/>
+              <rect x="190" y="548" width="240" height="18" fill="none" stroke="#11201E" stroke-width="2"/>
+
+              <!-- lower floor slabs (bays B & C) -->
+              <rect x="452" y="520" width="448" height="22" fill="#EFE9DD"/>
+              <rect x="452" y="520" width="448" height="22" fill="url(#sHatchSoft)"/>
+              <rect x="452" y="520" width="448" height="22" fill="none" stroke="#11201E" stroke-width="2"/>
+
+              <!-- piers -->
+              <g>
+                <rect x="430" y="430" width="22" height="100" fill="#EFE9DD"/>
+                <rect x="430" y="430" width="22" height="100" fill="url(#sHatch)"/>
+                <rect x="430" y="430" width="22" height="100" fill="none" stroke="#11201E" stroke-width="2"/>
+                <rect x="424" y="426" width="34" height="10" fill="#EFE9DD" stroke="#11201E" stroke-width="1.8"/>
+                <rect x="424" y="506" width="34" height="14" fill="#EFE9DD" stroke="#11201E" stroke-width="1.8"/>
+
+                <rect x="668" y="430" width="22" height="100" fill="#EFE9DD"/>
+                <rect x="668" y="430" width="22" height="100" fill="url(#sHatch)"/>
+                <rect x="668" y="430" width="22" height="100" fill="none" stroke="#11201E" stroke-width="2"/>
+                <rect x="662" y="426" width="34" height="10" fill="#EFE9DD" stroke="#11201E" stroke-width="1.8"/>
+                <rect x="662" y="506" width="34" height="14" fill="#EFE9DD" stroke="#11201E" stroke-width="1.8"/>
+              </g>
+
+              <!-- sea wall (above gate + below gate) -->
+              <rect x="190" y="330" width="24" height="123" fill="#EFE9DD"/>
+              <rect x="190" y="330" width="24" height="123" fill="url(#sHatch)"/>
+              <rect x="190" y="330" width="24" height="123" fill="none" stroke="#11201E" stroke-width="2"/>
+              <rect x="190" y="520" width="24" height="28" fill="#EFE9DD"/>
+              <rect x="190" y="520" width="24" height="28" fill="url(#sHatch)"/>
+              <rect x="190" y="520" width="24" height="28" fill="none" stroke="#11201E" stroke-width="2"/>
+
+              <!-- right wall -->
+              <rect x="900" y="330" width="30" height="236" fill="#EFE9DD"/>
+              <rect x="900" y="330" width="30" height="236" fill="url(#sHatch)"/>
+              <rect x="900" y="330" width="30" height="236" fill="none" stroke="#11201E" stroke-width="2"/>
+
+              <!-- mid slab 330-348 + vault haunch poché -->
+              <path d="M190 348 H930 V330 H190 Z" fill="#EFE9DD"/>
+              <path d="M190 348 H930 V330 H190 Z" fill="url(#sHatch)"/>
+              <path d="M190 348 H930 V330 H190 Z" fill="none" stroke="#11201E" stroke-width="2"/>
+              <path d="M214 348 H900 V430 Q795 294 690 430 Q560 294 452 430 Q322 294 214 430 Z" fill="#EFE9DD"/>
+              <path d="M214 348 H900 V430 Q795 294 690 430 Q560 294 452 430 Q322 294 214 430 Z" fill="url(#sHatch)"/>
+              <path d="M214 348 H900 V430 Q795 294 690 430 Q560 294 452 430 Q322 294 214 430 Z" fill="none" stroke="#11201E" stroke-width="1.9"/>
+              <path d="M214 430 Q322 294 430 430 M452 430 Q560 294 668 430 M690 430 Q795 294 900 430" fill="none" stroke="#11201E" stroke-width="3.4"/>
+
+              <!-- upper refectory shell -->
+              <line x1="214" y1="188" x2="900" y2="188" stroke="#11201E" stroke-width="2"/>
+              <!-- columns -->
+              <g>
+                <rect x="380" y="188" width="14" height="142" fill="#EFE9DD"/>
+                <rect x="380" y="188" width="14" height="142" fill="url(#sHatchSoft)"/>
+                <rect x="380" y="188" width="14" height="142" fill="none" stroke="#11201E" stroke-width="1.8"/>
+                <rect x="374" y="188" width="26" height="8" fill="#EFE9DD" stroke="#11201E" stroke-width="1.6"/>
+                <rect x="374" y="321" width="26" height="9" fill="#EFE9DD" stroke="#11201E" stroke-width="1.6"/>
+
+                <rect x="690" y="188" width="14" height="142" fill="#EFE9DD"/>
+                <rect x="690" y="188" width="14" height="142" fill="url(#sHatchSoft)"/>
+                <rect x="690" y="188" width="14" height="142" fill="none" stroke="#11201E" stroke-width="1.8"/>
+                <rect x="684" y="188" width="26" height="8" fill="#EFE9DD" stroke="#11201E" stroke-width="1.6"/>
+                <rect x="684" y="321" width="26" height="9" fill="#EFE9DD" stroke="#11201E" stroke-width="1.6"/>
+              </g>
+
+              <!-- window in right wall -->
+              <rect x="900" y="228" width="30" height="58" fill="#EDE7DB" stroke="#11201E" stroke-width="2"/>
+              <line x1="915" y1="228" x2="915" y2="286" stroke="#11201E" stroke-width="1.4"/>
+              <line x1="907" y1="254" x2="923" y2="254" stroke="#11201E" stroke-width="1.4"/>
+
+              <!-- roof slab + parapets -->
+              <rect x="176" y="164" width="768" height="24" fill="#EFE9DD"/>
+              <rect x="176" y="164" width="768" height="24" fill="url(#sHatch)"/>
+              <rect x="176" y="164" width="768" height="24" fill="none" stroke="#11201E" stroke-width="2"/>
+              <rect x="176" y="144" width="14" height="20" fill="#EFE9DD" stroke="#11201E" stroke-width="2"/>
+              <rect x="176" y="144" width="14" height="20" fill="url(#sHatch)"/>
+              <rect x="930" y="144" width="14" height="20" fill="#EFE9DD" stroke="#11201E" stroke-width="2"/>
+              <rect x="930" y="144" width="14" height="20" fill="url(#sHatch)"/>
+
+              <!-- roof garden: planter, pergola, plants -->
+              <g fill="none" stroke="#11201E" stroke-width="1.5">
+                <rect x="208" y="155" width="300" height="9" fill="#E3DAC9" stroke-width="1.3"/>
+                <!-- planting -->
+                <path d="M226 155 v-13 M226 146 q-8 -7 -12 -4 M226 148 q8 -8 13 -5"/>
+                <path d="M252 155 v-20 M252 143 q-9 -8 -13 -5 M252 146 q9 -8 14 -4"/>
+                <path d="M286 155 v-16 M286 146 q-7 -7 -12 -4 M286 148 q8 -7 12 -5"/>
+                <path d="M330 155 v-26 M330 140 q-9 -9 -14 -6 M330 144 q10 -9 15 -5"/>
+                <path d="M362 155 v-14 M362 147 q-7 -6 -11 -3 M362 148 q7 -6 11 -4"/>
+                <path d="M398 155 v-22 M398 142 q-8 -8 -13 -5 M398 145 q8 -7 13 -4"/>
+                <path d="M432 155 v-15 M432 146 q-7 -6 -11 -4 M432 148 q7 -7 12 -4"/>
+                <path d="M466 155 v-24 M466 141 q-9 -8 -13 -5 M466 144 q9 -8 14 -4"/>
+                <circle cx="252" cy="137" r="6"/><circle cx="330" cy="131" r="7"/><circle cx="398" cy="135" r="6"/><circle cx="466" cy="133" r="7"/>
+                <!-- pergola -->
+                <path d="M580 164 V112 M700 164 V112 M820 164 V112 M568 112 H832 M568 104 H832"/>
+                <path d="M580 112 L600 104 M600 112 L580 104 M620 112 L640 104 M640 112 L620 104 M660 112 L680 104 M680 112 L660 104 M700 112 L720 104 M720 112 L700 104 M740 112 L760 104 M760 112 L740 104 M780 112 L800 104 M800 112 L780 104 M814 112 L830 104"/>
+                <!-- climbing vine -->
+                <path d="M580 164 q-12 -18 2 -30 q-8 -14 6 -22 M700 164 q12 -16 4 -28 q10 -10 0 -22 M820 164 q-10 -16 0 -26"/>
+                <circle cx="584" cy="136" r="5"/><circle cx="588" cy="120" r="4.5"/><circle cx="706" cy="138" r="5"/><circle cx="704" cy="122" r="4.5"/><circle cx="820" cy="140" r="5"/>
+              </g>
+
+              <!-- roof long table -->
+              <g stroke="#11201E" stroke-width="1.5" fill="none">
+                <path d="M614 164 V151 H684 V164 M614 156 H684 M620 151 V164 M678 151 V164"/>
+              </g>
+
+              <!-- refectory table + benches + pendant lamps -->
+              <g>
+                <rect x="244" y="298" width="112" height="6" fill="#EFE9DD" stroke="#11201E" stroke-width="1.6"/>
+                <path d="M254 304 V330 M346 304 V330 M256 322 H344" fill="none" stroke="#11201E" stroke-width="1.6"/>
+                <path d="M236 314 H364 M244 314 V330 M356 314 V330" fill="none" stroke="#11201E" stroke-width="1.4"/>
+                <line x1="278" y1="188" x2="278" y2="250" stroke="#11201E" stroke-width="1.1"/>
+                <line x1="322" y1="188" x2="322" y2="250" stroke="#11201E" stroke-width="1.1"/>
+                <circle cx="278" cy="255" r="6.5" fill="#F1ECE2" stroke="#11201E" stroke-width="1.4"/>
+                <circle cx="322" cy="255" r="6.5" fill="#F1ECE2" stroke="#11201E" stroke-width="1.4"/>
+                <path d="M268 248 h20 M312 248 h20" stroke="#C55A32" stroke-width="1.4"/>
+              </g>
+
+              <!-- drafted figures -->
+              <g>
+                <use href="#sFigure" x="286" y="164" transform="translate(286 164) scale(.92) translate(-286 -164)"/>
+                <use href="#sFigure" x="462" y="164" transform="translate(462 164) scale(.86) translate(-462 -164)"/>
+                <use href="#sFigure" x="424" y="330"/>
+                <use href="#sFigure" x="610" y="330" transform="translate(610 330) scale(.94) translate(-610 -330)"/>
+                <use href="#sFigure" x="744" y="330"/>
+                <use href="#sFigure" x="968" y="520" transform="translate(968 520) scale(.94) translate(-968 -520)"/>
+              </g>
+
+              <!-- labels -->
+              <g class="s-label" font-family="'Instrument Sans', system-ui, sans-serif" font-size="18" fill="#11201E">
+                <text x="196" y="70" font-weight="560">Roof garden</text>
+                <path d="M284 67 L332 67 L360 134" fill="none" stroke="#11201E" stroke-width="1" opacity=".6"/>
+                <circle cx="360" cy="140" r="2.2" fill="#11201E"/>
+
+                <text x="778" y="232" text-anchor="middle" font-weight="560">Refectory</text>
+                <text x="778" y="252" text-anchor="middle" font-size="14.5" fill-opacity=".76">above the tide</text>
+
+                <text x="560" y="392" text-anchor="middle" font-weight="560" paint-order="stroke" stroke="#EFE9DD" stroke-width="4" stroke-linejoin="round">Tidal baths</text>
+
+                <text x="18" y="576" font-size="17.5" font-weight="500">Reef stair</text>
+                <path d="M96 572 L128 572 L144 520" fill="none" stroke="#11201E" stroke-width="1" opacity=".6"/>
+                <circle cx="146" cy="514" r="2.2" fill="#11201E"/>
+              </g>
+
+              <!-- threshold legend + scale bar -->
+              <g font-family="'Instrument Sans', system-ui, sans-serif" font-size="14.5" fill="#11201E">
+                <rect x="232" y="589" width="18" height="13" fill="#C55A32" fill-opacity=".18"/>
+                <rect x="232" y="589" width="18" height="13" fill="url(#sOxideHatch)" stroke="#C55A32" stroke-width="1"/>
+                <text x="258" y="601.5">Threshold zone</text>
+              </g>
+              <g aria-hidden="true">
+                <rect x="20" y="600" width="38" height="7" fill="#11201E"/>
+                <rect x="58" y="600" width="38" height="7" fill="none" stroke="#11201E" stroke-width="1.2"/>
+                <rect x="96" y="600" width="38" height="7" fill="#11201E"/>
+                <rect x="134" y="600" width="38" height="7" fill="none" stroke="#11201E" stroke-width="1.2"/>
+                <rect x="172" y="600" width="38" height="7" fill="#11201E"/>
+                <path d="M20 596 V611 M210 596 V611 M96 597 V610 M134 597 V610" stroke="#11201E" stroke-width="1.1"/>
+              </g>
+              <g font-family="'DM Mono', monospace" font-size="14.5" fill="#11201E">
+                <text x="20" y="589">0</text><text x="210" y="589" text-anchor="end">5 m</text>
+              </g>
+
+              <!-- datum axis right -->
+              <g aria-hidden="true">
+                <line x1="948" y1="336" x2="948" y2="484" stroke="#11201E" stroke-width="1.1"/>
+                <line x1="943" y1="343" x2="953" y2="343" stroke="#11201E" stroke-width="1.1"/>
+                <line x1="943" y1="400.6" x2="953" y2="400.6" stroke="#11201E" stroke-width="1.1"/>
+                <line x1="943" y1="453" x2="953" y2="453" stroke="#11201E" stroke-width="1.1"/>
+                <line x1="943" y1="474" x2="953" y2="474" stroke="#11201E" stroke-width="1.1"/>
+                <circle id="axisDot" cx="948" cy="453" r="4.2" fill="#1B6662" stroke="#EDE7DB" stroke-width="1.6"/>
+              </g>
+              <g font-family="'DM Mono', monospace" font-size="14.5" fill="#11201E">
+                <text x="946" y="326" font-size="14.5">METRES</text>
+                <text x="955" y="348">+2.10</text>
+                <text x="955" y="405.6">+1.00</text>
+                <text x="955" y="458">±0.00</text>
+                <text x="955" y="479">−0.40</text>
+              </g>
+            </svg>
+            </div>
+            <p class="sheet-pan" aria-hidden="true">Swipe to pan the section <span>→</span></p>
+          </div>
+
+          <aside class="tide-panel" aria-label="Tide state controls">
+            <div class="tp-readout-row">
+              <span class="tp-label">Tide level</span>
+              <output class="tp-readout dsp" id="tideReadout" for="tideRange">±0.00 <small>m</small></output>
+            </div>
+            <p class="tp-sentence" id="tideSentence">Mean sea level. The water sits at the sill; the bathhouse keeps its footing.</p>
+
+            <div class="tp-range">
+              <input id="tideRange" type="range" min="-0.40" max="2.10" step="0.01" value="0.00" aria-label="Tide level in metres" aria-valuetext="0.00 metres. Mean sea level.">
+              <div class="tp-scale" aria-hidden="true"><span class="mono">−0.40</span><span class="mono">±0.00</span><span class="mono">+1.00</span><span class="mono">+2.10</span></div>
+            </div>
+
+            <ul class="tp-presets" aria-label="Tide presets">
+              <li><button class="preset" type="button" data-level="-0.40"><span class="preset-level mono">−0.40</span><span class="preset-body"><span class="preset-name">Low water</span><span class="preset-note">reef stair exposed</span></span></button></li>
+              <li><button class="preset on" type="button" data-level="0.00" aria-pressed="true"><span class="preset-level mono">±0.00</span><span class="preset-body"><span class="preset-name">Mean sea level</span><span class="preset-note">water at the threshold</span></span></button></li>
+              <li><button class="preset" type="button" data-level="1.00"><span class="preset-level mono">+1.00</span><span class="preset-body"><span class="preset-name">Spring tide</span><span class="preset-note">lower loggia floods</span></span></button></li>
+              <li><button class="preset" type="button" data-level="2.10"><span class="preset-level mono">+2.10</span><span class="preset-body"><span class="preset-name">Equinoctial tide</span><span class="preset-note">ground floor given to the sea</span></span></button></li>
+            </ul>
+
+            <div class="tp-actions">
+              <button class="btn btn--ink btn--play" id="tidePlay" type="button">
+                <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z"/></svg>
+                <span id="tidePlayLabel">Play the tide</span>
+              </button>
+              <span class="tp-hint" id="tidePlayHint">A 12-hour rise and fall</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ POSITION ══════════ -->
+    <section class="position" id="position" data-section="none" aria-labelledby="position-title">
+      <div class="wrap">
+        <div class="position-grid">
+          <div class="position-lead reveal">
+            <p class="sec-ref">Position <span aria-hidden="true">·</span> 03</p>
+            <h2 class="sec-title dsp" id="position-title">An edge is not a boundary. It is where a building begins to belong.</h2>
+            <p class="position-letter">MARGINE is a small practice between Palermo and Lisbon. We work slowly, on a few projects at a time, and we keep returning to the same place: the line where land meets water, shade meets sun, the street meets a room. We do not think of that line as something to defend. We think of it as the most generous piece of the building — the place where people stop, sit, wash, trade and wait for the hour to turn.</p>
+            <p class="position-sign dsp-i">— The studio, Palermo &amp; Lisboa</p>
+          </div>
+          <ol class="principles">
+            <li class="principle reveal">
+              <span class="principle-no mono">01</span>
+              <div><h3 class="dsp">The edge is a room.</h3><p>A threshold, a loggia, a step, a pool: we draw the in-between places first and let the enclosed rooms arrange themselves around them.</p></div>
+            </li>
+            <li class="principle reveal">
+              <span class="principle-no mono">02</span>
+              <div><h3 class="dsp">Build with what the place already knows.</h3><p>Limestone, tuff, terracotta, lime, salt air and the shade of a tree. Local materials are not a style; they are a way of making a building that ages with dignity.</p></div>
+            </li>
+            <li class="principle reveal">
+              <span class="principle-no mono">03</span>
+              <div><h3 class="dsp">Let time finish the drawing.</h3><p>Tide lines, worn steps, sun on a wall, the evening market. A building is not complete on opening day. We design it for its tenth summer, not its first photograph.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PRACTICE ══════════ -->
+    <section class="section practice" id="practice" data-section="practice" aria-labelledby="practice-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <div class="sec-head-left">
+            <p class="sec-ref">Practice <span aria-hidden="true">·</span> 04</p>
+            <h2 class="sec-title dsp" id="practice-title">Small on purpose.</h2>
+          </div>
+          <div class="sec-head-right">
+            <p class="sec-intro">Seven architects and one model-maker, with two studios facing each other across the Mediterranean. We take on three or four projects a year, from a single room to a public building, and we follow each one from the first walk on site to the first tide season.</p>
+          </div>
+        </header>
+        <div class="practice-grid">
+          <figure class="practice-figure reveal">
+            <div class="practice-img-wrap">
+              <img class="reveal-img" src="assets/img/casa-detail.jpg" alt="Light entering the vaulted lower bath at Casa Anfora through a high arched window" width="1800" height="1200" loading="lazy">
+            </div>
+            <figcaption class="plate-caption"><span><span class="mono">PL. 03</span> Light shaft in the lower bath, Casa Anfora.</span><span class="pc-right">Favignana</span></figcaption>
+          </figure>
+          <div class="practice-body reveal">
+            <p class="practice-lede dsp">We are architects of edges: coastlines, market steps, courtyard walls and the first metre of the sea.</p>
+            <p>Our studios sit in the old centres of Palermo and Lisbon, close enough to walk to the water. We build models before we build arguments, cook lunch for the whole team on Fridays, and keep a tide table on the wall next to the drawings. Most of our work comes from people who sat in one of our rooms before they ever wrote to us.</p>
+            <dl class="facts">
+              <div><dt>Founded</dt><dd>2014, Palermo</dd></div>
+              <div><dt>Studios</dt><dd>Palermo, Sicily · Lisboa, Portugal</dd></div>
+              <div><dt>Team</dt><dd>Seven architects, one model-maker</dd></div>
+              <div><dt>Working on</dt><dd>Two coastal commissions for 2027 and a tidal pool study in the Azores</dd></div>
+              <div><dt>Recognition</dt><dd>Premio Mediterraneo 2025 · EU Mies Award nomination, 2026</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CONTACT ══════════ -->
+    <section class="contact" id="contact" data-section="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-top">
+          <p class="sec-ref sec-ref--light">Contact <span aria-hidden="true">·</span> 05</p>
+          <h2 class="contact-title dsp" id="contact-title">Write to us.<br>We answer as people, <span class="contact-em">not a form.</span></h2>
+          <a class="contact-email dsp" href="mailto:studio@margine.archi"><span>studio@margine.archi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-col">
+            <h3>Palermo</h3>
+            <p>Via Butera 28<br>90133 Palermo, Sicilia<br>38°07′N 13°22′E</p>
+            <a href="tel:+390915890214">+39 091 589 0214</a>
+          </div>
+          <div class="contact-col">
+            <h3>Lisboa</h3>
+            <p>Rua da Boavista 61<br>1200-066 Lisboa, Portugal<br>38°43′N 9°08′W</p>
+            <a href="tel:+351213470218">+351 21 347 0218</a>
+          </div>
+          <div class="contact-col contact-col--wide">
+            <h3>New work &amp; visits</h3>
+            <p>We take on three or four projects a year. For 2027 we are reading enquiries for public rooms, bathhouses and houses by the sea. Studio visits are welcome on Thursdays, by note, with coffee and the tide table.</p>
+          </div>
+        </div>
+        <footer class="colophon" aria-label="Colophon">
+          <div class="colophon-row">
+            <span>Margine — Studio di architettura</span>
+            <span>© 2026</span>
+          </div>
+          <div class="colophon-row colophon-row--fine">
+            <span>Set in Fraunces &amp; Instrument Sans; data in DM Mono.</span>
+            <span>Plates rendered in-house. Section drawn at 1:100.</span>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ DOSSIER — BOOK SPREAD OVERLAY ══════════ -->
+  <div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" aria-hidden="true" inert>
+    <div class="dossier-page">
+      <div class="dp-top">
+        <span class="dp-brand">Margine <span aria-hidden="true">—</span> Dossier</span>
+        <div class="dp-top-right">
+          <span class="dp-ref mono" id="dossierNo">01 / 04</span>
+          <button class="dp-top-close" id="dossierCloseTop" type="button">Close <span aria-hidden="true">×</span></button>
+        </div>
+      </div>
+      <div class="dp-scroll" id="dpScroll">
+        <h2 class="dp-title dsp" id="dossierTitle">Casa Anfora</h2>
+        <p class="dp-sub dsp" id="dossierSub"></p>
+        <p class="dp-meta" id="dossierMeta"></p>
+        <div class="dp-text" id="dossierText"></div>
+        <dl class="dp-facts" id="dossierFacts"></dl>
+        <div class="dp-thumbs" id="dossierThumbs" role="group" aria-label="Plates in this chapter"></div>
+      </div>
+      <div class="dp-nav">
+        <button class="dp-step" id="dossierPrev" type="button" aria-label="Previous plate"><span aria-hidden="true">←</span></button>
+        <p class="dp-caption" id="dossierCaption"></p>
+        <button class="dp-step" id="dossierNext" type="button" aria-label="Next plate"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="dossier-plate">
+      <img class="dplate-img" id="dossierImg" src="assets/img/hero.jpg" alt="" width="1800" height="1200">
+      <div class="dplate-shade" aria-hidden="true"></div>
+      <div class="dplate-top">
+        <span class="dplate-place" id="dossierPlace">Favignana, Sicily</span>
+        <span class="dplate-count mono" id="dplateCount">PLATE 1 / 3</span>
+      </div>
+      <button class="dp-close" id="dossierClose" type="button">Close <span aria-hidden="true">×</span></button>
+      <div class="dplate-bottom">
+        <p class="dplate-caption" id="dossierPlateCaption"></p>
+        <div class="dplate-ctrl">
+          <button class="dplate-arrow" id="dossierPrev2" type="button" aria-label="Previous plate"><span aria-hidden="true">←</span></button>
+          <button class="dplate-arrow" id="dossierNext2" type="button" aria-label="Next plate"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

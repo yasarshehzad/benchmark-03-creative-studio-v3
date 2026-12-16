@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARGINE V3 — build notes — Benchmark 03</title><link rel="stylesheet" href="docs.css"></head><body>
+<header class="doc-top"><a href="../../index.html#evidence">← Benchmark 03</a><span>EVIDENCE LIBRARY</span></header>
+<main class="doc-page"><p class="doc-kicker">PROJECT DOSSIER</p><h1>MARGINE V3 — build notes</h1><article class="md"><h1>MARGINE — <em>The Hour Between</em> (V3)</h1>
+<p>A static, dependency-free architecture-monograph site for <strong>MARGINE</strong>, a fictional studio between Palermo and Lisbon. Built from the V2 "Tide Atlas" raw material as a new V3 direction: <strong>The Hour Between</strong> — a contemporary architectural monograph that breathes, where the architecture is never covered and the interactions are about edges, light and tide.</p>
+<p>No frameworks, no build step, no external CDNs, no network assets. Open <code>index.html</code> behind any static server (the QA scripts use <code>python3 -m http.server 4371 --bind 127.0.0.1</code> from this folder).</p>
+<hr>
+<h2>1. Direction in one paragraph</h2>
+<p>A split editorial stage puts the studio's voice on paper and gives the building a full-height, uninterrupted plate. Fraunces (roman, <code>opsz 144</code>, weight 340–420) is the display voice; Instrument Sans is body/nav/UI; DM Mono appears only for real data (tide readouts, plate numbers, times, scale/axis values). The palette is fixed: limewash paper <code>#F1ECE2</code>, deep sea ink <code>#11201E</code>, sea glass <code>#1B6662</code>, sun oxide <code>#C55A32</code> (large/graphic accent only; small oxide text uses the AA-safe tint <code>#9A4526</code>), and travertine tints. Three prototypes were built first (<code>../prototypes/</code>): D1 Cinematic Stage, D2 Editorial Rail, D3 Plan Navigator. <strong>D2 was selected</strong>, with D3's drafting-plan linework/poché and numbered-room logic imported into the tidal sheet and folio index.</p>
+<hr>
+<h2>2. File map</h2>
+<pre><code>site/
+  index.html            semantic markup: header, hero, folio, hours, tidal, position, practice, contact, dossier, mobile menu
+  css/style.css         design tokens, type, grid, all components, responsive (1728 → 390), reduced-motion
+  js/main.js            vanilla ES module: interactions, dossier data, 1:100 SVG tide, no dependencies
+  assets/fonts/         Fraunces.ttf, Fraunces-Italic.ttf, InstrumentSans.ttf, DMMono-Regular.ttf, DMMono-Medium.ttf (all OFL)
+  assets/img/           12 plate files at the fixed interface paths (currently placeholders; see §5)
+  README.md             this file</code></pre>
+<p>Related project folders (owned alongside <code>site/</code>):</p>
+<ul>
+<li><code>prototypes/d1-cinematic/</code>, <code>prototypes/d2-editorial-rail/</code>, <code>prototypes/d3-spatial/</code>, <code>prototypes/NOTES.md</code></li>
+<li><code>previews/</code> — final captures (<code>desktop-<em></code>, <code>tablet-</em></code>, <code>mobile-*</code>, <code>proto-d1/2/3.png</code>) and <code>qa.json</code></li>
+<li><code>logs/site/</code> — <code>qa.mjs</code> (QA + capture script), <code>prep_plates.py</code> (placeholder generator), <code>qa-run.log</code>, <code>hours-placeholder-sheet.jpg</code></li>
+<li><code>reference-v2/</code> — read-only V2 plates used to build placeholders (not edited)</li>
+</ul>
+<hr>
+<h2>3. Page structure</h2>
+<div class="table-wrap"><table><thead><tr><th>Section</th><th>What it does</th></tr></thead><tbody><tr><td>Masthead (<code>header.site-header</code>)</td><td>Sticky paper bar, 76px → 62px on scroll. Brand + "Studio di architettura · Palermo / Lisbona". Desktop nav: Folio, Tidal Section, Practice, Contact with active underline + <code>aria-current="location"</code>. <code>studio@margine.archi</code>. At ≤1000px a Menu button opens the ink full-screen panel.</td></tr><tr><td>Hero (<code>#top</code>)</td><td>35/65 split. Left paper rail: kicker, H1 (68–74px at 1440, 4-line break, sea-glass "another."), lede, primary <code>See the folio</code>, secondary <code>Tidal Section</code>, and the <strong>tide datum</strong> control. Right: full-height <code>hero.jpg</code> bleeding to the top/right/bottom edges of the stage with only a paper place tag, a 1px datum line, a paper drag handle and a datum label. At 1440×900 the whole hero fits (824px stage).</td></tr><tr><td>Folio (<code>#folio</code>)</td><td>"Four works, one element." 12-col grid: sticky 3-col chapter index with large oxide folio counter, active chapter following scroll, <code>Open chapter NN</code>; 9-col column of four asymmetric chapters. Each chapter: large oxide number, roman title + roman sea-glass subtitle, meta, 3:2 primary plate (click opens dossier), caption, then a secondary plate/quote or (Stanza del Vento) quote + three numbers. 8 plate numbers across 4 works.</td></tr><tr><td>One room, four hours (<code>#hours</code>)</td><td>Paper-2 band. Left: title, intro, big clock readout (interpolated while scrubbing), caption and mood line. Right: 3:2 image stage with four absolutely stacked images, plus a scrub rail (0–300) and four stop buttons (07:10 / 13:00 / 18:40 / 21:15). Clicking a stop tweens with rAF (720ms); dragging the range crossfades linearly; midpoint scrubbing interpolates the clock (e.g. 10:05, 19:58).</td></tr><tr><td>Tidal Section (<code>#tidal</code>)</td><td>"A room that agrees with the sea." A drafting-sheet frame on paper: hand-authored 1:100 SVG section (1000×640 viewBox) with pochéd walls/piers/foundations, three vaults, reef stair, sea gate, tidal basins, refectory with table/lamps, roof garden with pergola, seven drafted figures, threshold zone, scale bar, datum axis and six useful labels. Water pattern is clipped to sea + gate + lower interior and rises with the level. Right state panel: readout, one plain-English sentence, slider (−0.40…+2.10, step 0.01), four preset rows, <code>Play the tide</code>.</td></tr><tr><td>Position (<code>#position</code>)</td><td>Paper-2 band. Manifesto headline and letter from the studio on the left; three principles on the right. Nav active state clears here.</td></tr><tr><td>Practice (<code>#practice</code>)</td><td>"Small on purpose." <code>casa-detail.jpg</code> plate with caption left; lede, paragraph and studio facts right.</td></tr><tr><td>Contact (<code>#contact</code>)</td><td>Ink section. "Write to us. We answer as people, not a form.", large <code>studio@margine.archi</code> mailto link, Palermo/Lisboa details, new-work note, colophon and back-to-top.</td></tr><tr><td>Dossier (<code>#dossier</code>)</td><td>Full-screen book spread: paper page left (title, roman subtitle, meta, two paragraphs, six facts, plate thumbnails, prev/next, caption) + full-bleed plate right (caption, arrows, place/count, close chip).</td></tr><tr><td>Mobile menu (<code>#mobileMenu</code>)</td><td>Ink panel with five large links (Folio, One room four hours, Tidal Section, Practice, Contact), email and studios.</td></tr></tbody></table></div>
+<h3>Fixed copy facts</h3>
+<ul>
+<li>Dossier title mark: <strong>MARGINE — The Hour Between · Studio di architettura, Palermo / Lisbona</strong>.</li>
+<li>Works and plates (plate numbers are global 01–08):</li>
+</ul>
+<ol>
+<li><strong>Casa Anfora</strong> — Favignana, 2026 — public bathhouse &amp; tidal rooms — PL. 01 <code>hero.jpg</code>, PL. 02 <code>casa-bath.jpg</code>, PL. 03 <code>casa-detail.jpg</code></li>
+<li><strong>Soglia Civica</strong> — Palermo, 2025 — civic market hall — PL. 04 <code>soglia.jpg</code>, PL. 05 <code>soglia-interior.jpg</code></li>
+<li><strong>Stanza del Vento</strong> — Pantelleria, 2024 — cliff belvedere — PL. 06 <code>stanza.jpg</code></li>
+<li><strong>Corte Salina</strong> — Favignana, 2024 — courtyard house — PL. 07 <code>corte.jpg</code>, PL. 08 <code>salina-detail.jpg</code></li>
+</ol>
+<hr>
+<h2>4. Interactions &amp; accessibility</h2>
+<h3>Hero tide datum</h3>
+<ul>
+<li><strong>Slider</strong> <code>#heroTide</code> (<code>input[type=range]</code>, min −0.40, max 2.10, step 0.05, default 0.80): native semantics, arrows/Home/End/Page keys, <code>aria-valuetext</code> updated with level + status sentence.</li>
+<li><strong>Drag on the photograph</strong> <code>#heroPlate</code>: pointer down/move/up maps vertical position to level (−0.40…+2.10), synced to the slider, readout and status text. <code>touch-action: pan-y</code> keeps vertical page scrolling on touch devices; touch users use the slider. Keyboard users use the slider.</li>
+<li>Waterline maps 86% → 24% from top across the range; below it <code>.tide-water</code> fills with a sea-glass gradient capped at <strong>0.38 opacity</strong> plus faint horizontal hairlines. Datum line is 1px paper with a 28px oxide tick; handle is a 38px paper disc with two lines.</li>
+<li>Status thresholds: <code>≤ −0.05</code> Low water (reef stair open) · <code>&lt; 0.85</code> The threshold holds · <code>&lt; 1.55</code> The lower loggia takes the water · <code>≥ 1.55</code> The ground floor is given to the sea. Default +0.80 reads <code>TIDE DATUM +0.80 M</code> / "The threshold holds."</li>
+</ul>
+<h3>Folio &amp; dossier</h3>
+<ul>
+<li>Clicking any folio plate, <code>View dossier</code> caption, or <code>Open chapter NN</code> opens <code>#dossier</code>. Thumbnails and arrow buttons also work.</li>
+<li><strong>Hash deep links</strong>: <code>#work/&lt;work-id&gt;/&lt;plate&gt;</code> where <code>&lt;plate&gt;</code> is 1-based. Examples: <code>#work/casa-anfora/2</code>, <code>#work/soglia-civica/2</code>, <code>#work/stanza-del-vento/1</code>. Opening pushes a history entry; cycling plates uses <code>replaceState</code>; closing uses <code>replaceState</code> to clean URL, so Back does not re-open a closed dossier. Browser Back/Forward (<code>popstate</code>) and direct hash edits (<code>hashchange</code>) are handled. The old hash is cleared on close.</li>
+<li><strong>Keys</strong>: <code>Esc</code> closes; <code>←</code>/<code>→</code> cycle plates (wrap within the work; single-plate works disable arrows); <code>Tab</code>/<code>Shift+Tab</code> are trapped inside the open dialog.</li>
+<li><strong>Focus</strong>: on open, focus moves to the close chip; on close, focus returns to the exact opener button. Header, main and footer are made <code>inert</code> while the dossier or mobile menu is open; body scroll is locked.</li>
+<li><strong>Mobile dossier</strong>: plate sits on top (42svh, min 310px), paper page below; close chip stays over the plate, and a second <code>Close ×</code> sits in the page bar. The entire overlay scrolls vertically.</li>
+</ul>
+<h3>One room, four hours</h3>
+<ul>
+<li><code>#hourRange</code> (<code>min 0</code>, <code>max 300</code>, <code>step 1</code>) maps 0–300 to positions 0–3. Opacity per layer = <code>clamp(1 − |p − k|, 0, 1)</code>, so between stops the two neighbours crossfade and opacities sum to 1. Scale settles from 1.028 → 1 for the dominant image.</li>
+<li>Stop buttons <code>data-hour-btn="0..3"</code> tween to their integer position with a 720ms cubic ease in/out on rAF; dragging/arrowing the range updates immediately and interpolates the clock minute-by-minute. Captions are the four supplied lines; mood lines add lived context.</li>
+<li><code>aria-pressed</code> on stop buttons; <code>aria-valuetext</code> on the range; non-active images are <code>aria-hidden="true"</code>.</li>
+</ul>
+<h3>Tidal section</h3>
+<ul>
+<li><code>#tideRange</code>: −0.40…+2.10 step 0.01, default 0.00. Input paints immediately; preset clicks and keyboard steps ease over 620ms on rAF. <code>#svgWater</code> is a pattern-filled <code>&lt;rect&gt;</code> inside <code>clipPath#sWaterClip</code>; its <code>y</code>/<code>height</code> and <code>#svgDatum</code> <code>y1/y2</code> plus <code>#axisDot</code> move with the level. Mapping: <code>y = 453 − level × 52.381</code> (mean 453, +1.00 → 400.6, +2.10 → 343, −0.40 → 473.95).</li>
+<li>Presets: <code>−0.40 Low water / reef stair exposed</code>, <code>±0.00 Mean sea level / water at the threshold</code>, <code>+1.00 Spring tide / lower loggia floods</code>, <code>+2.10 Equinoctial tide / ground floor given to the sea</code>. Active row gets a travertine tint, oxide left rule and <code>aria-pressed="true"</code>.</li>
+<li>Sentences: low (<code>&lt; −0.15</code>), mean (<code>&lt; 0.55</code>), spring (<code>&lt; 1.55</code>), equinoctial (<code>≥ 1.55</code>).</li>
+<li><strong>Play the tide</strong>: starts at low water, animates a full cosine rise/fall over <strong>9 seconds</strong> (representing 12 hours) once, then resets the button to "Play the tide" and ends at low water. Clicking while playing pauses ("Resume the tide"); clicking again resumes from the paused point. Any slider input or preset click cancels playback and takes over. With <code>prefers-reduced-motion: reduce</code>, Play jumps straight to equinox (+2.10) without animation and the hint says "Shown at equinox — motion reduced".</li>
+<li><strong>Legibility</strong>: the SVG has 6 content labels (Roof garden, Refectory + "above the tide", Tidal baths, Reef stair, Threshold zone legend, scale bar, METRES axis + four datum ticks). At 1440/1280/1024 all rendered text is ≥ 11px (minimum 11.15px at 1280). At ≤1180px the sheet stacks above the panel; at ≤820px the drawing becomes a horizontally scrollable <code>860px</code>-wide region (<code>.sheet-scroll</code>, <code>tabindex="0"</code>, <code>role="region"</code>, with a "Swipe to pan the section →" hint) so labels stay ≥ 12.4px on 768/390 screens.</li>
+<li>At 1440×900 the title and complete sheet fit in one viewport (sheet bottom 869px).</li>
+</ul>
+<h3>Motion, focus, reduced motion</h3>
+<ul>
+<li><code>html.js</code> gates reveal states. <code>.reveal</code> (fade + 16px rise, 0.9s) and <code>.reveal-img</code> (scale 1.045 → 1, 1.5s) are triggered by <code>IntersectionObserver</code> with <code>unobserve</code> after entering; fallback adds <code>.is-in</code> to everything if IO is unavailable. Hero image has a one-time 1.8s settle. No looping/decorative animations.</li>
+<li>Dossier transition uses <code>clip-path</code> + opacity over <code>0.52s cubic-bezier(.2,.75,.2,1)</code>; plate changes crossfade via 175ms + opacity 0.24s. All interaction durations are short and state-driven.</li>
+<li><code>:focus-visible</code> uses a 2px oxide outline on paper, paper outline on ink surfaces, 3px offset. Skip link to <code>#main</code>. One <code>h1</code>. Every <code>img</code> has an <code>alt</code> attribute (decorative thumbnails use <code>alt=""</code> inside labelled buttons).</li>
+<li><code>prefers-reduced-motion: reduce</code> disables smooth scroll and animations, makes all reveals visible immediately, and switches Play the tide / hours stops to instant state changes.</li>
+</ul>
+<h3>Contrast</h3>
+<p>Computed in QA (<code>previews/qa.json → contrast</code>): ink/paper 14.28, sea/paper 5.71, oxide-ink <code>#9A4526</code>/paper 5.48, paper/ink 14.28, salmon <code>#F0A786</code>/ink 8.47, oxide on paper 3.65 and oxide on ink 3.91 (used only for large display numerals, rules, dots and decorative marks — never for small text).</p>
+<hr>
+<h2>5. Plates, placeholders &amp; swapping final renders</h2>
+<p>The site is built against the fixed plate interface. <strong>All layout is final; only the pixels are placeholders.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Intended size / ratio</th><th>Placeholder currently in <code>site/assets/img/</code></th><th>Primary use</th></tr></thead><tbody><tr><td><code>hero.jpg</code></td><td>16:9, ~2400×1350</td><td>16:9 crop of V2 <code>casa-anfora.jpg</code></td><td>Hero right stage (<code>object-position: 54% 50%</code>), folio PL. 01, dossier plate 1</td></tr><tr><td><code>casa-bath.jpg</code></td><td>3:2, 1800×1200</td><td>V2 <code>anfora-baths.jpg</code> resized</td><td>Folio PL. 02, dossier plate 2</td></tr><tr><td><code>casa-detail.jpg</code></td><td>3:2, 1800×1200</td><td>right-side crop of V2 <code>anfora-baths.jpg</code></td><td>Practice figure, dossier plate 3</td></tr><tr><td><code>soglia.jpg</code></td><td>3:2, 1800×1200</td><td>V2 <code>soglia-civica.jpg</code></td><td>Folio PL. 04, dossier</td></tr><tr><td><code>soglia-interior.jpg</code></td><td>3:2, 1800×1200</td><td>V2 <code>soglia-detail.jpg</code></td><td>Folio PL. 05, dossier plate 2</td></tr><tr><td><code>stanza.jpg</code></td><td>3:2, 1800×1200</td><td>V2 <code>stanza-del-vento.jpg</code></td><td>Folio PL. 06, dossier (single plate)</td></tr><tr><td><code>corte.jpg</code></td><td>3:2, 1800×1200</td><td>V2 <code>corte-salina.jpg</code></td><td>Folio PL. 07, dossier</td></tr><tr><td><code>salina-detail.jpg</code></td><td>3:2, 1800×1200</td><td>crop of V2 <code>corte-salina.jpg</code></td><td>Folio PL. 08, dossier plate 2</td></tr><tr><td><code>hours/0710.jpg</code></td><td>3:2, 1800×1200</td><td>graded placeholder from V2 <code>anfora-baths.jpg</code> (pale, lifted, cool-rose morning)</td><td>Hours layer 0</td></tr><tr><td><code>hours/1300.jpg</code></td><td>3:2, 1800×1200</td><td>graded placeholder (bright, crisp, slight warm)</td><td>Hours layer 1</td></tr><tr><td><code>hours/1840.jpg</code></td><td>3:2, 1800×1200</td><td>graded placeholder (amber/golden, lower exposure)</td><td>Hours layer 2</td></tr><tr><td><code>hours/2115.jpg</code></td><td>3:2, 1800×1200</td><td>graded placeholder (deep blue dusk, faint warm doorway glow)</td><td>Hours layer 3</td></tr></tbody></table></div>
+<p>Placeholders were produced by <code>logs/site/prep_plates.py</code> from <code>reference-v2/</code> only. <strong>Do not re-run <code>prep_plates.py</code> after final plates are copied in</strong> — it overwrites <code>site/assets/img/</code> with placeholders. <code>hours/<em></code> are <strong>graded stand-ins</strong> (same vault interior at four tones), not true different-hour renders; the four final hours plates will make this section much stronger. <code>casa-bath</code>/<code>casa-detail</code> and <code>salina-detail</code> are placeholders with the right subject, not final crops. <code>previews/test-</em></code> files in <code>previews/</code> are produced by the plate artist's pipeline and are not part of this site build.</p>
+<h3>To swap in final plates</h3>
+<ol>
+<li>Overwrite the 12 files in <code>site/assets/img/</code> <strong>using the exact filenames</strong> above. Keep JPEG (progressive, sRGB), <code>hero.jpg</code> 16:9 ~2400×1350, everything else 3:2 ~1800×1200. File size target: hero ≤ 500 KB, others ≤ 300 KB.</li>
+<li>No HTML/CSS edits are needed if ratios and names match. <code>object-fit: cover</code> crops:</li>
+</ol>
+<ul>
+<li>Hero: <code>css/style.css → .hero-media img { object-position: 54% 50% }</code> — keep the loggia/arches across the centre/right of a 16:9 hero. At 1440×900 the visible crop is ~1.14:1, so roughly 36% of the 16:9 width is trimmed (about 18% each side, slightly more on the left because of 54%). Keep the main architectural subject inside the central 64% of the 16:9 frame.</li>
+<li>Folio plates: 3:2 at <code>50% 50%</code> — full plate, no crop at 1440.</li>
+<li>Practice <code>casa-detail.jpg</code>: 4:3 crop at <code>50% 46%</code>.</li>
+<li>Hours <code>hours/*.jpg</code>: 3:2 (4:3 at ≤720px, 1:1 at ≤420px) at <code>50% 50%</code> — keep the room's key light/people within a central square safe zone for mobile.</li>
+<li>Dossier right plate: tall crop (~0.93:1 at 1440×900) at <code>50% 50%</code> by default. Per-plate <code>object-position</code> can be tuned in <code>js/main.js → WORKS[].plates[].pos</code> (e.g. <code>'54% 50%'</code>). Keep the subject near the centre; some side cropping is intentional.</li>
+</ul>
+<ol>
+<li>If new plates need different alt/caption copy, update both the static <code>&lt;img alt&gt;</code> / <code>&lt;figcaption&gt;</code> in <code>index.html</code> and the matching <code>WORKS</code> entry in <code>js/main.js</code> (dossier uses the JS copy; folio uses static markup).</li>
+<li>Re-run the QA + capture script (below). It will overwrite all final screenshots and <code>previews/qa.json</code>. Read <code>previews/qa.json</code> for pass counts and inspect the new captures with your eyes.</li>
+</ol>
+<hr>
+<h2>6. QA script &amp; results</h2>
+<p><strong>Script path:</strong> <code>logs/site/qa.mjs</code> (relative to the project root; the QA script is intentionally kept outside the published <code>site/</code> folder, in the project's <code>logs/site/</code> area).</p>
+<pre><code># 1. static server for the site
+cd &quot;benchmark-03-workspace/project-a-margine-v3/site&quot;
+python3 -m http.server 4371 --bind 127.0.0.1 &amp;
+
+# 2. static server for prototypes (port 4373 is used instead of 4372 to avoid another agent&#x27;s server)
+cd &quot;benchmark-03-workspace/project-a-margine-v3&quot;
+python3 -m http.server 4373 --bind 127.0.0.1 &amp;
+
+# 3. run QA + capture (Chrome headless via Playwright; ~70s)
+node logs/site/qa.mjs</code></pre>
+<p>If port 4372 is free on your machine you may use it for prototypes, but update <code>PROTO</code> in <code>logs/site/qa.mjs</code> accordingly. The site itself only needs port 4371 (or any static server; all paths are relative).</p>
+<p><strong>Outputs</strong></p>
+<ul>
+<li><code>previews/qa.json</code> — machine-readable report: <code>summary</code>, <code>checks[]</code> (group, id, pass, detail), <code>issues</code> (console/pageerror/failed/bad/external), <code>contrast</code>, <code>screenshots[]</code>.</li>
+<li><code>previews/desktop-<em>.png</code>, <code>tablet-</em>.png</code>, <code>mobile-*.png</code>, <code>proto-d1/2/3.png</code> — 42 final captures (full page + key states).</li>
+<li><code>logs/site/qa-run.log</code> — plain-text run summary.</li>
+</ul>
+<p><strong>Latest result (after final edits): 101 / 101 assertions passed; 0 console errors or warnings; 0 page errors; 0 failed requests; 0 HTTP errors; 0 external requests.</strong> Covered:</p>
+<ul>
+<li>Semantics: exactly one <code>h1</code>, all images have <code>alt</code>, all images load, landmarks (header/nav/main/footer), skip link, <code>lang="en"</code>, title.</li>
+<li>Overflow: 0px horizontal overflow at 1440×900, 1280×800, 1024×768, 768×900, 390×844 (including after mobile interactions) and 1728×1000.</li>
+<li>Hero: 1440×900 and 1280×800 fit; 35/65 split; plate bleeds right/bottom; default +0.80 / "The threshold holds."; water gradient max alpha 0.38; slider ArrowRight/Home/End; pointer drag on the plate synced to slider; <code>aria-valuetext</code>; mobile order copy → plate → tide; mobile slider works.</li>
+<li>Folio: active index follows scroll for chapters 01/02/04; <code>Open chapter</code> state updates.</li>
+<li>Hours: initial 07:10; buttons 13:00, 18:40, 21:15 with opacity/pressed checks; range scrub at 250 → 19:58 with 0.5/0.5 crossfade and <code>aria-valuetext</code>.</li>
+<li>Tidal: fits 1440×900 (title top below header, sheet bottom 869px); mean initial state; preset equinox (+2.10 → y=343, single active preset); Home key low (−0.40 → y=473.95); End key equinox; slider +1.00 spring (y=400.6); Play starts rAF; user input cancels playback; full 12-hour cycle completes once and returns to low water; pause/resume; labels ≥ 11px at 1440/1280/1024/768; sheet stacks at 1024; sheet pans at 768 and 390; mobile preset works.</li>
+<li>Position/Practice/Contact: active nav clears in Position (no stale highlight), Tidal/Practice/Contact active states; Practice lede stays Fraunces display ≥ 26px; contact mailto + 3 columns + colophon.</li>
+<li>Dossier: opens as spread (dialog semantics, inert background, body lock, focus close, hash push, 3 thumbs, 6 facts, 2 paragraphs, all alt); next button; ArrowRight cycles and wraps; ArrowLeft cycles back; thumbnail selects plate; 24-tab focus trap; Esc closes, clears hash, restores focus to opener; deep link <code>#work/soglia-civica/2</code> opens at plate 2 with correct title/image/focus; prev button; close cleans URL; single-plate deep link disables all four arrows; browser Back closes; mobile opens plate-first, no horizontal overflow, page-bar Close restores focus.</li>
+<li>Mobile menu: opens with focus inside, <code>aria-expanded</code>, main inert; fits 390px; all five links ≥ 44px tall; Esc closes and returns focus to Menu; link closes menu, unlocks body and lands on Contact.</li>
+<li>Reduced motion: reveals visible immediately; Play jumps to +2.10 with "motion reduced" hint and no playing class; hours switch instant.</li>
+<li>Prototypes: all three captured at 1440×900 and their signature interactions smoke-tested (D1 thumb swap, D2 tide slider, D3 plan node swap).</li>
+<li>Contrast: AA text pairs verified numerically.</li>
+</ul>
+<h3>Capture script behaviour / notes</h3>
+<ul>
+<li>The 1440 flow modifies state during tests (sliders, presets, play cycle, open/close dossier) and resets hero/tidal to resting states before leaving; all final screenshots are captured before the corresponding state is changed.</li>
+<li><code>desktop-1440-full.png</code> and <code>mobile-390-full.png</code> are full-page captures after forcing reveal classes, so below-the-fold sections are not blank. This is only for the full-page capture; normal browsing reveals on scroll.</li>
+<li>The QA script uses one browser with sequential contexts and waits for <code>networkidle</code>; a single-threaded local server can be overwhelmed if many contexts are opened simultaneously, so keep it sequential.</li>
+</ul>
+<hr>
+<h2>7. Decisions, limitations &amp; notes</h2>
+<ul>
+<li><strong>Art direction choice</strong>: D2 Editorial Rail won over D1 (strong photography but hero overlay habit and slideshow feel) and D3 (distinctive plan navigator but a fictional map to learn and weaker at holding eight plates). D3's plan linework and numbered thresholds became the folio index and the tidal drafting sheet.</li>
+<li><strong>Italics</strong>: Fraunces italic is reserved for the studio signature in Position (<code>— The studio, Palermo &amp; Lisboa</code>) and nothing else; work subtitles and dossier subtitles were deliberately switched to roman Fraunces after a review round to avoid the italic-serif-everywhere formula.</li>
+<li><strong>DM Mono</strong>: used only for tide readouts, slider scales, datum/axis/scale values, plate numbers (PL. 01), hour stops/clock, folio plate count, dossier plate refs, and mobile menu numbers. Section refs ("Folio · 01", "Field study · 02") are Instrument Sans, not mono eyebrows.</li>
+<li><strong>Hero drag</strong>: pointer drag is mouse/pen-driven; touch uses the slider so vertical page scroll is never hijacked. A drag on touch screens would require <code>touch-action: none</code> on the plate, which hurts mobile scrolling.</li>
+<li><strong>Motion</strong>: <code>Play the tide</code> compresses 12 hours into 9 seconds for usability; the curve is symmetric cosine (low → equinox → low), not a real harmonic tide. Reduced-motion users get a direct jump to equinox, documented in the hint.</li>
+<li><strong>Architecture</strong>: the 1:100 section is a designed illustrative drawing, not a constructible engineering section; levels map linearly for legibility (equinoctial reaches the slab soffit at y=343). At equinox the external quay/reef stair are under water (no figure stands on the submerged quay); the right terrace is shown as higher ground.</li>
+<li><strong>Dossier crops</strong>: right-hand plates use <code>cover</code> to keep the book-spread full bleed; on tall/narrow panels some left/right image area is cropped. <code>pos</code> values in <code>WORKS</code> allow per-plate tuning after final plates land.</li>
+<li><strong>Mobile tidal drawing</strong>: horizontal pan inside the sheet is intentional to preserve ≥ 11px drafting labels; the sheet starts at the left (sea + reef stair + tidal baths) and pans right to the refectory/datum axis. A visible "Swipe to pan the section →" hint and <code>role="region"</code> / <code>tabindex="0"</code> make it discoverable and keyboard-scrollable.</li>
+<li><strong>Placeholders</strong>: all plates and especially the four <code>hours/*.jpg</code> are placeholders. The hours section is designed for true different-hour renders; with graded placeholders the light change is subtler than the final will be. After final plates are swapped in, the producer should re-run <code>logs/site/qa.mjs</code> and visually re-check crops (hero safe zone, dossier <code>pos</code> values, hours central square safe zone).</li>
+<li><strong>No analytics, cookies, forms, or third-party requests</strong>. Email/phone links use fictional studio details supplied in the brief; phone numbers are illustrative.</li>
+<li><strong>Fonts</strong>: Fraunces (Undercase Type), Instrument Sans (Instrument), DM Mono (Colophon Foundry) — all local OFL files copied from <code>shared/fonts/</code> into <code>site/assets/fonts/</code>; the unused V2 font files were removed from <code>site/</code>.</li>
+<li><strong>V2 reference</strong>: the older <code>site/</code> copy (V2 Tide Atlas HTML/CSS/JS) was replaced; <code>reference-v2/</code> and the V2 workspace were not modified.</li>
+</ul></article>
+<footer class="doc-foot"><a href="../../index.html#evidence">Back to the showcase</a> · Benchmark 03 · 16 Dec 2026</footer></main></body></html>

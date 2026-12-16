@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio infrastructure kit — Benchmark 03</title><link rel="stylesheet" href="docs.css"></head><body>
+<header class="doc-top"><a href="../../index.html#evidence">← Benchmark 03</a><span>EVIDENCE LIBRARY</span></header>
+<main class="doc-page"><p class="doc-kicker">REUSABLE KIT</p><h1>Studio infrastructure kit</h1><article class="md"><h1>Creative Studio Infrastructure Kit — Benchmark 03</h1>
+<p>Reviewable, reusable production infrastructure extracted from the DeepSeek 1214 autonomous creative studio benchmark 03 run (2026-12-16). It <strong>consolidates what was missing</strong> around the existing local/GitHub production setup; it does not replace the canonical playbooks or labs (see <code>AUDIT_EXISTING_INFRA.md</code>).</p>
+<p>Everything here was exercised in Benchmark 03. Status labels: <strong>Validated</strong> = worked in this run with evidence; <strong>Experimental</strong> = partial evidence; <strong>Not adopted</strong> = considered and rejected.</p>
+<h2>Contents</h2>
+<pre><code>infrastructure/
+├─ orchestration/
+│  ├─ agentctl.mjs          same-model OpenCode child-agent control: launch/resume/status/verify/usage, registry lock, duplicate-launch refusal, exact model pin, ownership
+│  ├─ run-agent.sh          internal worker (open-code run JSON stream → logs/agents/&lt;id&gt;.json)
+│  ├─ gpu-run               FIFO GPU/render lock (one heavy job on 24 GB), stale-lock recovery, queue log
+│  ├─ usage-summary.py      child streams + OpenCode session DB totals inside the run window
+│  ├─ registry.json         live registry (all agents, folders, models, PIDs, sessions, status)
+│  ├─ prompts/              copies of every specialist brief (ownership, filenames, art direction, budgets)
+│  └─ templates/            blank agent definitions (builder.md, critic.md, smoke.md) + registry starter
+├─ scripts/
+│  ├─ blind_pack.py         shuffled, neutrally labelled evidence packs for blind critics (+ private manifest)
+│  ├─ qa-web.mjs            Playwright QA/capture: console/page errors, failed requests, overflow, H1, alt, broken images, screenshots
+│  ├─ contact_sheet.py      labelled contact sheets from images or video timestamps
+│  └─ verify_media.py       ffprobe + black/freeze checks + expected width/height/fps/duration
+├─ skills/
+│  ├─ autonomous-creative-studio/SKILL.md
+│  ├─ reference-led-art-direction/SKILL.md
+│  ├─ blind-visual-criticism/SKILL.md
+│  ├─ cinematic-product-motion/SKILL.md
+│  ├─ stylised-world-production/SKILL.md
+│  └─ monograph-website-production/SKILL.md
+├─ patches/                 5 reviewable `git format-patch` files for existing repos/lab (nothing merged)
+├─ review/                  temp clones on branches `benchmark-03/creative-studio-infra` (excluded from publish)
+├─ AUDIT_EXISTING_INFRA.md  what exists, reused, gap analysis, capability map
+├─ INTEGRATION_PROPOSALS.md proposed use in Salam City, AI Creative Production Lab, Website Concept Library, ads/marketing, freelance, portfolio
+└─ README.md</code></pre>
+<h2>Quick start (copy kit into a new run workspace)</h2>
+<pre><code>export BENCH03_WS=&quot;/absolute/path/to/new-workspace&quot;
+mkdir -p &quot;$BENCH03_WS&quot;/{logs/agents,.opencode/agents,project-a,project-b,project-c}
+cp -R infrastructure &quot;$BENCH03_WS/&quot;
+cp infrastructure/orchestration/templates/agents/*.md &quot;$BENCH03_WS/.opencode/agents/&quot;
+# 1. verify model + smoke
+opencode models | grep opencode-go/deepseek-v4.1-flash
+(cd &quot;$BENCH03_WS&quot; &amp;&amp; opencode run --agent bench-smoke --model opencode-go/deepseek-v4.1-flash --format json --auto &quot;task=smoke; answer=391+478&quot;)
+# 2. write a brief with file ownership + interface filenames + budgets, then launch (never raw duplicates)
+node infrastructure/orchestration/agentctl.mjs launch --id PROJECT-ROLE --role &quot;...&quot; --agent builder \
+  --title &quot;RUN-PROJECT-ROLE&quot; --dir &quot;$BENCH03_WS/project-a&quot; --prompt &quot;$BENCH03_WS/infrastructure/orchestration/prompts/my-brief.md&quot;
+# 3. inside briefs, wrap every heavy render:  &quot;$BENCH03_WS/infrastructure/orchestration/gpu-run&quot; --label myjob -- blender ...
+node infrastructure/orchestration/agentctl.mjs status
+node infrastructure/orchestration/agentctl.mjs verify --id PROJECT-ROLE
+# 4. blind critic packs
+python3 infrastructure/scripts/blind_pack.py spec.json --out research/critiques/blind-x --manifest research/critiques/manifests/x.json
+# 5. usage
+node infrastructure/orchestration/agentctl.mjs usage &gt; logs/agents-usage.json
+BENCH03_WS=&quot;$BENCH03_WS&quot; python3 infrastructure/orchestration/usage-summary.py --json production/usage.json</code></pre>
+<h2>Validation evidence (this run)</h2>
+<ul>
+<li><strong>agentctl + registry:</strong> 7 builders + 1 replacement launched; duplicate IDs refused; <code>verify</code> asserted <code>agent/model</code> for children; sessions exported. One hung provider turn handled by terminate + fresh relaunch (documented).</li>
+<li><strong>gpu-run:</strong> serialised all Blender work across 7 agents on M4 Pro 24 GB. Queue starvation bug found mid-run (non-FIFO ticket ordering) and fixed live to FIFO timestamp tickets (<code>t&lt;epoch&gt;-&lt;rand&gt;-&lt;pid&gt;</code>). <strong>Lesson:</strong> never edit a shell script that another process is executing — copy a versioned file and switch new launches to it. A mid-run edit produced a transient <code>unmatched "</code> on one finishing job (frames were complete; no data loss).</li>
+<li><strong>qa-web / contact_sheet / verify_media:</strong> used for site/game/film QA and critic evidence (see production report).</li>
+<li><strong>blind_pack + critic protocol:</strong> used for V1/V2/V3 blind assessment with two fresh read-only critics (see <code>research/critiques/</code>).</li>
+<li><strong>Skill patches:</strong> 5 patches generated; local temp clones hold branches; no production merge.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Designed around OpenCode CLI 2.5.x JSON event streams and macOS/zsh; adapt path/agent names elsewhere.</li>
+<li>Critic sessions are same-model separate contexts, not external human authorities; blind packs are static images, so motion/audio/live interaction require QA and human acceptance.</li>
+<li><code>gpu-run</code> assumes one workspace lock (<code>.locks/gpu.lock</code>); for multiple concurrent workspaces use separate <code>BENCH03_WS</code> roots.</li>
+</ul></article>
+<footer class="doc-foot"><a href="../../index.html#evidence">Back to the showcase</a> · Benchmark 03 · 16 Dec 2026</footer></main></body></html>

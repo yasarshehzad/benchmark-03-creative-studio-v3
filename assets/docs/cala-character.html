@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CALA LUME V3 — character notes — Benchmark 03</title><link rel="stylesheet" href="docs.css"></head><body>
+<header class="doc-top"><a href="../../index.html#evidence">← Benchmark 03</a><span>EVIDENCE LIBRARY</span></header>
+<main class="doc-page"><p class="doc-kicker">CHARACTER DOSSIER</p><h1>CALA LUME V3 — character notes</h1><article class="md"><h1>CALA LUME V3 — Character notes (Milo V3 + Mediterranean gull V3)</h1>
+<p>All work in this file lives under <code>blender-v3/</code>, <code>assets/glb/milo_cat_v3.glb</code>, <code>assets/glb/seagull_v3.glb</code>, <code>previews-v3/character/</code> and <code>logs-v3/character/</code>. Nothing in <code>src/</code>, <code>index.html</code> or the V2 asset <code>assets/glb/milo_cat.glb</code> was touched.</p>
+<p>Both assets are built deterministically from Blender 5.2.5 LTS Python (no RNG, no downloads, no image textures; every colour is painted into vertex colours <code>COLOR_0</code>). glTF is Y-up, origin on the ground, characters face <strong>+Z</strong> (Blender −Y). One armature + one skin each.</p>
+<hr>
+<h2>1. Regenerate</h2>
+<p>Run from <code>project-b-cala-lume-v3/</code>:</p>
+<pre><code># Milo: model, paint, rig, 8 clips, tail solver (cached), GLB export, all-frame diagnostics, all previews
+gpu-run --label cala-char -- blender -b -P blender-v3/build_milo_v3.py -- --views all --res 780 --samples 36
+
+# Milo model / rig / clips / GLB only (no render, no GPU lock needed, ~10 s)
+blender -b -P blender-v3/build_milo_v3.py -- --no-render
+
+# Re-solve the Sit / Sleep floor tail curls (after geometry changes) and refresh the cache
+blender -b -P blender-v3/build_milo_v3.py -- --no-render --resolve-tail
+
+# Seagull: build, rig, 4 clips, GLB, diagnostics, both preview sheets
+gpu-run --label cala-char -- blender -b -P blender-v3/build_seagull_v3.py -- --views all --res 720 --samples 36
+
+# three.js GLTFLoader + AnimationMixer + crossfade smoke test (writes logs-v3/character/three-loader-check.txt)
+node blender-v3/check_three_assets.mjs | tee logs-v3/character/three-loader-check.txt
+
+# Compile logs-v3/character/report.json
+python3 blender-v3/make_report.py</code></pre>
+<p><code>--views</code> for Milo: <code>turnaround, face, back, walksheet, actions, crossfade, poses</code> (comma list or <code>all</code>). <code>poses</code> renders quick working stills into <code>previews-v3/character/work/dev_*.png</code>. <code>--no-export</code>, <code>--no-diag</code> are available for debugging. <code>blender-v3/tail_solutions.json</code> is the deterministic tail-solve cache.</p>
+<p>Preview setup: Cycles CPU, 36 samples, adaptive + OpenImageDenoise, AgX Medium High Contrast, warm paper cyclorama + coral oval rug (same studio family as V2), three-point warm lighting. Cell sizes: turnaround 780 px, action sheets 720 px (Milo) / 640 px (gull), walk and crossfade sheets 640 px.</p>
+<hr>
+<h2>2. File map</h2>
+<pre><code>blender-v3/
+├─ build_milo_v3.py          # single source of truth for Milo V3 (model, paint, rig, IK, clips, export, verify, previews)
+├─ build_seagull_v3.py       # single source of truth for the gull (reuses Milo&#x27;s helper + studio functions)
+├─ check_three_assets.mjs    # three.js GLTFLoader / AnimationMixer / crossfade smoke test for both GLBs
+├─ make_report.py            # compiles logs-v3/character/report.json
+├─ milo_v3_glb_report.json   # full Milo GLB audit written on every export
+├─ tail_solutions.json       # cached 12-bone floor-curl solutions for Sit / Sleep
+├─ CHARACTER_NOTES.md        # this file
+assets/glb/milo_cat_v3.glb
+assets/glb/seagull_v3.glb
+previews-v3/character/
+├─ milo-v3-turnaround.png    milo-v3-face.png      milo-v3-back.png
+├─ milo-v3-walk-sheet.png    milo-v3-actions.png   milo-v3-crossfade-sheet.png
+├─ seagull-v3-turnaround.png seagull-v3-actions.png
+├─ iterations/               r1/r2/r3 before/after sheets + ROUND_NOTES.md
+└─ work/                     source render cells
+logs-v3/character/
+├─ report.json               combined machine-readable report for both assets
+├─ three-loader-check.txt    real three.js load + mixer + crossfade output
+└─ *.log                     build / render logs</code></pre>
+<hr>
+<h2>3. Milo V3 — what changed from V2</h2>
+<div class="table-wrap"><table><thead><tr><th>Area</th><th>V2</th><th>V3</th></tr></thead><tbody><tr><td>Hind legs</td><td>rounded haunch + shin/hock blob, 3 bones, no distinct metatarsus, melted in sit/sleep</td><td>tilted thigh mass, knee (stifle) clearly <strong>forward</strong>, shin sloping back to a <strong>pronounced hock</strong>, slim vertical metatarsus, heel pad + forward paw + three toe lobes; haunch tabby bars added; 3 bones per leg (thigh / shin / paw) driven by IK</td></tr><tr><td>Tail</td><td>5 joints, occasionally pinched</td><td><strong>12 joints</strong>, custom arclength hat-weight skinning (not bone heat), 7 rings, smooth travelling waves; floor curls for Sit/Sleep solved with a deterministic coordinate-descent solver against 12 floor targets</td></tr><tr><td>Walk</td><td>30 fr, sinusoidal FK, approximate contact</td><td>28 fr (0.933 s) <strong>4-beat lateral sequence LH→LF→RH→RF</strong>; analytic 3-link IK with linear stance travel, swing lift and toe-first paw flex; pelvis/shoulder yaw counter-rotation, spine bob, head stabilisation, ear + 12-joint tail follow-through</td></tr><tr><td>Ground contact</td><td>up to −9 mm paws, −27 mm sit/sleep, feet slid by construction</td><td>linear stance travel + flat planted paws; paw contact minima within <strong>0.15 mm</strong> in every clip and worst in-contact deviation ≤ 3.0 mm (roll-off frames in Stretch/Pet); rest mesh calibrated to z = 0.0000; worst non-paw sink −2.7 mm (sleep whiskers)</td></tr><tr><td>Joints</td><td>27</td><td><strong>36</strong>: + 7 tail joints (12 total), + 2 <code>pupil.L/R</code> bones for pupil dilation</td></tr><tr><td>Clips</td><td>5</td><td><strong>8</strong>: <code>Idle, Walk, Sit, Sleep, Pet</code> + <code>Groom, Stretch, WalkFast</code></td></tr><tr><td>Face</td><td>no pupil control, 1 blink</td><td>pupils dilate in Pet (×1.34) and narrow in WalkFast; breathing, blinks/squint, ear flicks/twitches, head tilts, sleepy ear twitch, closed eyes in Sleep/Pet/Groom, half-closed Stretch</td></tr><tr><td>Pose compatibility</td><td>poses tuned independently</td><td>shared rest/root, IK feet on the same targets, chest bone un-connected so torso translation works, crossfaded in pose space (8-frame proof) and in three.js <code>AnimationMixer.crossFadeTo</code></td></tr></tbody></table></div>
+<h3>Rig (36 joints, <code>Milo_Rig</code>)</h3>
+<pre><code>root (non-deform)
+└─ hips ─ spine ─ chest (un-connected: allows torso squash/translation) ─ neck ─ head
+   │                 │                                                              ├─ ear.L / ear.R
+   │                 │                                                              ├─ eyelid.L / eyelid.R
+   │                 │                                                              └─ pupil.L / pupil.R  (local X/Y = pupil width/height)
+   │                 ├─ front_upper.L ─ front_lower.L ─ front_paw.L
+   │                 └─ front_upper.R ─ front_lower.R ─ front_paw.R
+   ├─ tail.01 … tail.12   (12-bone continuous chain, hat-blended weights)
+   ├─ hind_thigh.L ─ hind_shin.L ─ hind_paw.L
+   └─ hind_thigh.R ─ hind_shin.R ─ hind_paw.R</code></pre>
+<ul>
+<li><strong>Body</strong> (<code>Milo_Body</code>, fused voxel-remesh + decimate, vertex-coloured): automatic weights for torso/limbs;</li>
+</ul>
+<p>the 12 tail bones are re-weighted procedurally from arclength along the tail centreline (hat weights, root blend into <code>hips</code>). <strong>0 unweighted vertices.</strong></p>
+<ul>
+<li><strong>Details</strong> (<code>Milo_Details</code>): rigid vertex groups — eyes/eyeliner/catchlights/nose/mouth/whiskers → <code>head</code>,</li>
+</ul>
+<p>outer+inner ears → <code>ear.L/R</code>, pupil domes → <code>pupil.L/R</code>, closed-eyelid domes + lash lines → <code>eyelid.L/R</code>.</p>
+<ul>
+<li><strong>Eyelids</strong> keep the V2 trick: hidden at local +Y = 0 with scale 0.42, slide 3.4 cm forward at scale 1.0 to close.</li>
+<li><strong>Whiskers</strong> are rigid to <code>head</code> (no whisker bones; not required for the clips).</li>
+</ul>
+<h3>Clips (30 fps, baked every frame, first key == last key, loop delta 0.0)</h3>
+<div class="table-wrap"><table><thead><tr><th>Clip</th><th>Frames</th><th>Duration</th><th>Notes</th></tr></thead><tbody><tr><td><code>Idle</code></td><td>109 keys / 108 int.</td><td>3.60 s</td><td>two breaths, weight shift, lazy head tilt, ear flicks L/R, soft blink, slow 12-bone tail wave + curious tip lift</td></tr><tr><td><code>Walk</code></td><td>29 keys / 28 int.</td><td>0.933 s</td><td>in-place 4-beat lateral walk, footfall LH 0.00 → LF 0.25 → RH 0.50 → RF 0.75; stance 0.62; half-stride 0.050 m front / 0.052 m hind. <strong>Reference ground speed 0.180 m/s</strong> (front 0.173, hind 0.180) — move the cat root at 0.180 m/s for zero foot slide, or scale stride/time proportionally</td></tr><tr><td><code>Sit</code></td><td>91 keys / 90 int.</td><td>3.00 s</td><td>compact upright sit (rump + hind feet + front paws all on ground), folded hind legs, head turns, ear flicks, blink, tail curled around right flank on the floor with tip flick</td></tr><tr><td><code>Sleep</code></td><td>121 keys / 120 int.</td><td>4.00 s</td><td>curled sphinx, head on left cheek on front paws, eyes closed, slow breathing, tail wraps around left flank to the nose, single right-ear twitch</td></tr><tr><td><code>Pet</code></td><td>67 keys / 66 int.</td><td>2.20 s</td><td>two happy nudges into a hand from front-left; eyes closed, pupils dilated, head leans/tilts up, back arches, left-front paw kneads (planted at nudge zero), hind legs planted, tail lifts with tip curl + double wag. Hand is <strong>preview-only</strong></td></tr><tr><td><code>Groom</code></td><td>73 keys / 72 int.</td><td>2.40 s</td><td>same sit base; left paw raised, head curls down with three lick bobs, eyes mostly closed, tail on floor</td></tr><tr><td><code>Stretch</code></td><td>85 keys / 84 int.</td><td>2.80 s</td><td>eases into a play-bow (hips up, chest low, front paws forward, head up, tail high), holds, returns; loops seamlessly</td></tr><tr><td><code>WalkFast</code></td><td>21 keys / 20 int.</td><td>0.667 s</td><td>quicker/bigger walk cycle, lowered body, streamlined tail, narrower pupils (ground speed ≈ 0.336 m/s)</td></tr></tbody></table></div>
+<p>All clips start at t = 0 and loop (<code>loop_first_last_max_delta = 0.0</code> in Blender fcurves and glTF accessors).</p>
+<h3>Walk / ground-contact design</h3>
+<ul>
+<li>Every leg is solved each frame by a 3-link sagittal IK (<code>solve_legs</code>): the upper two links place the</li>
+</ul>
+<p>wrist (front) or hock (hind) at an armature-space target; the paw bone is then counter-rotated so the paw stays flat (stance) or pitches up for the swing. Targets sit in <strong>armature space</strong>, so torso bob/yaw never pushes planted paws through the floor.</p>
+<ul>
+<li>Stance: paw target travels linearly from −S (front) to +S (back) in y at constant z = rest height.</li>
+</ul>
+<p>Swing: smooth ease back to the front with a sine lift (4.5 cm front / 5.0 cm hind) and toe-up paw flex.</p>
+<ul>
+<li>Measured all-frame contact (dominant paw group vertices): paw minima Idle/Walk/Sit/Sleep/Pet/Stretch/WalkFast all within 0.15 mm of z = 0; worst grounded-frame deviation is 1.3 mm (Walk roll-off), 2.7 mm (Pet knead transitions) and 3.0 mm (Stretch roll-off). See <code>logs-v3/character/report.json → milo_cat_v3.ground_contact_and_loops</code>.</li>
+<li>Root stays at <code>(0,0,0)</code>; the game translates the character.</li>
+</ul>
+<h3>Tail</h3>
+<ul>
+<li>12 bones of equal arclength on a ~0.52 m tapered centreline (question-mark rest curve, 7 dark rings, ivory tip).</li>
+<li>Skinning: for every body vertex near the centreline (<code>dist &lt; 5.6 cm</code>, <code>y &gt; 0.15</code>) the old weights are</li>
+</ul>
+<p>scaled by <code>(1-b)</code> and the tail hat-weights are added with <code>b = mask * sstep(0, 0.052, s)</code>; at the root weights blend smoothly into <code>hips</code>.</p>
+<ul>
+<li>Idle/Walk/Pet/Stretch/WalkFast: travelling sine waves along the 12 bones with growing amplitude, phase</li>
+</ul>
+<p>lag per bone and optional lift/curl bias.</p>
+<ul>
+<li>Sit/Sleep/Groom: floor spiral targets (right flank for Sit/Groom, left flank for Sleep) are resampled</li>
+</ul>
+<p>from the root onto z≈2–3 cm; <code>solve_tail_floor</code> greedily aims each bone then coordinate-descends (9×9 coarse grid, local refinement, 5 passes) to minimise joint-target error + floor penetration + angular roughness. Results are cached in <code>tail_solutions.json</code> (RMS joint error 6–10 mm).</p>
+<h3>Crossfades</h3>
+<p><code>Idle</code>, <code>Walk</code>, <code>Sit</code>, <code>Sleep</code>, <code>Pet</code>, <code>Groom</code>, <code>Stretch</code>, <code>WalkFast</code> share the same root, rest pose, bone names and target conventions. <code>previews-v3/character/milo-v3-crossfade-sheet.png</code> shows 8 blended poses (50 % pose-space blends for Idle→Walk, Walk→Idle, Sit→Sleep, Sleep→Sit, Sleep→Idle, Idle→Pet, Pet→Idle, plus Idle→Walk at 100 % into Walk f14). The three.js check plays the same pairs with <code>AnimationAction.crossFadeTo(…, 0.30–0.35 s)</code> and verifies finite transforms.</p>
+<hr>
+<h2>4. Mediterranean gull V3 (<code>Gull_Rig</code>)</h2>
+<ul>
+<li><strong>Identity</strong>: white head/body with pearl-grey mantle wash and nape, soft grey wings with layered</li>
+</ul>
+<p>secondaries (white trailing tips) and charcoal primaries with crisp white tips + pale mirror spots, small yellow two-part beak with orange/red gony spot on the lower mandible, pink tarsus + three-toed webbed feet, dark glossy eyes with two catchlights, five-feather fan tail with grey tips.</p>
+<ul>
+<li><strong>Rest pose</strong>: wings <strong>spread</strong> (~0.64 m span, ~0.49 m beak-to-tail length, 0.33 m tall). The wings are authored spread so flight is a direct bone animation. <code>Idle</code>, <code>Walk</code>, <code>Peck</code> fold the</li>
+</ul>
+<p>wings onto the back by rotating <code>wing_inner</code> + <code>wing_outer</code> (with small flare shuffles); <code>Fly</code> leaves them spread and flaps them about the shoulder/elbow. Engine crossfade Idle→Fly opens the wings.</p>
+<ul>
+<li><strong>Meshes</strong>: <code>Gull_Body</code> (fused, auto-weighted torso/neck/head chain only so folded wings never drag the</li>
+</ul>
+<p>torso), <code>Gull_Wings</code> (wing sheets + 9 flight feathers + 4 coverts per side, explicit span weights wing_inner→wing_outer + 45 % chest blend at the root), <code>Gull_Tail</code> (5 petals, tail.01→tail.02 weights), <code>Gull_Legs</code> (tarsi + toes + webbing; explicit leg_upper/leg_lower/foot weights), <code>Gull_Beak</code>, <code>Gull_Eyes</code> (eyes + glints; 5 materials).</p>
+<ul>
+<li><strong>Skeleton (18 joints)</strong>: root, hips, spine, chest, neck, head, tail.01–02, wing_inner/outer .L/.R,</li>
+</ul>
+<p>leg_upper/lower/foot .L/.R. <code>chest</code> is un-connected to allow the peck/head-bob chest translation.</p>
+<ul>
+<li><strong>Clips</strong>:</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>Clip</th><th>Keys / intervals</th><th>Duration</th><th>Content</th></tr></thead><tbody><tr><td><code>Idle</code></td><td>91 / 90</td><td>3.00 s</td><td>looping head turns + tilts, weight shift, breathing wing tips, two small wing-shuffle flares, tail bob, feet planted via IK</td></tr><tr><td><code>Walk</code></td><td>31 / 30</td><td>1.00 s</td><td>alternating L/R walk (stance 0.62, half-stride 0.034 m → <strong>0.110 m/s</strong> ground speed), head-bob nod, body waddle, folded wing sway, tail counter-bob</td></tr><tr><td><code>Peck</code></td><td>37 / 36</td><td>1.20 s</td><td>neutral → tiny wind-up → quick lunge/peck (beak near the floor) → snatch back with a small twist → neutral; wings flare for balance, tail lifts</td></tr><tr><td><code>Fly</code></td><td>31 / 30</td><td>1.00 s</td><td>two wingbeats per second (inner→outer lag), body bob and slight nose-up pitch, tail rudder, legs tucked, in-place so the engine can move/glide the gull</td></tr></tbody></table></div>
+<ul>
+<li><strong>Walk reference speed</strong>: 0.110 m/s at stride scale 1 (scale the root speed and/or clip speed together for gliding).</li>
+<li><strong>Ground contact</strong>: feet IK with the same stance/swing design as Milo; rest foot mesh calibrated to</li>
+</ul>
+<p>z = 0.0000. In <code>Fly</code> the origin is the body anchor, legs are tucked above z = 0.018.</p>
+<hr>
+<h2>5. Integration notes (three.js)</h2>
+<pre><code>const loader = new GLTFLoader();
+const milo = (await loader.loadAsync(&#x27;/assets/glb/milo_cat_v3.glb&#x27;)).scene;   // root &quot;Milo_Rig&quot;, faces +Z, ground origin
+const gull = (await loader.loadAsync(&#x27;/assets/glb/seagull_v3.glb&#x27;)).scene;   // root &quot;Gull_Rig&quot;, faces +Z, ground origin
+const mixer = new THREE.AnimationMixer(milo);
+const clips = Object.fromEntries(gltf.animations.map(c =&gt; [c.name, c]));
+mixer.clipAction(clips.Walk).play();
+// crossfades: 0.25–0.35 s work for Idle&lt;-&gt;Walk, Sit&lt;-&gt;Sleep, Sleep&lt;-&gt;Idle, Idle&lt;-&gt;Pet, Idle&lt;-&gt;Groom, Idle&lt;-&gt;Stretch
+// scale root speed + clip timeScale together (Walk 0.180 m/s at timeScale 1, WalkFast ~0.336 m/s, gull Walk 0.110 m/s)</code></pre>
+<ul>
+<li>Do <strong>not</strong> override <code>eyelid.<em></code> / <code>pupil.</em></code> / <code>tail.*</code> transforms in application code; they are animated.</li>
+<li>three.js sanitises dots in bone names (<code>tail.06</code> → <code>tail06</code>, <code>wing_inner.L</code> → <code>wing_innerL</code>); clip names</li>
+</ul>
+<p>are untouched.</p>
+<ul>
+<li>Recommended mixers: one <code>AnimationMixer</code> per character. <code>Fly</code> is in-place; move the gull root and/or</li>
+</ul>
+<p>tilt it for climbs/glides; the gull's rest (bind) pose has wings spread — always play a clip (Idle/Walk/ Peck) or fold the wing bones to the idle angles before first render.</p>
+<hr>
+<h2>6. Verification artefacts</h2>
+<ul>
+<li><code>blender-v3/milo_v3_glb_report.json</code> — nodes, joints, skins, materials, bbox, clips, loop deltas,</li>
+</ul>
+<p>all-frame diagnostics.</p>
+<ul>
+<li><code>logs-v3/character/seagull_glb_report.json</code> — same for the gull.</li>
+<li><code>logs-v3/character/three-loader-check.txt</code> — real three.js GLTFLoader + AnimationMixer + crossfade run.</li>
+<li><code>logs-v3/character/report.json</code> — combined summary with checks.</li>
+<li><code>previews-v3/character/iterations/ROUND_NOTES.md</code> — what changed in each refinement round.</li>
+</ul>
+<hr>
+<h2>7. Known limitations</h2>
+<ul>
+<li><code>Sit</code>/<code>Groom</code>: the hind paws are visible beside/behind the front paws but the folded hock is partly hidden</li>
+</ul>
+<p>by the haunch and tail from the front 3/4; the back/side views show the fold clearly. Tail tip dips ~2.2 mm into the floor at the lowest flick frame; sleep whiskers graze −2.7 mm.</p>
+<ul>
+<li><code>Sit</code> is a compact/chibi sit (chest bone translated 3.8 cm down) so the short front legs can reach the floor</li>
+</ul>
+<p>without sinking the rump; sitting height is ~0.48 m.</p>
+<ul>
+<li>No toe/finger joints, jaw bone, whisker bones or morph targets; whiskers are rigid to <code>head</code>.</li>
+<li>There is no dedicated "lie down / stand up" transition clip — rely on 0.25–0.35 s crossfades (proven in the</li>
+</ul>
+<p>crossfade sheet and three.js); <code>Sit</code>/<code>Groom</code> share their sitting base so they blend cleanly.</p>
+<ul>
+<li>The 12-joint tail is skinned with hat weights from the rest centreline; in extreme floor curls some</li>
+</ul>
+<p>segments stretch/squash by a few millimetres (RMS target error 6–10 mm) to hit the floor.</p>
+<ul>
+<li>Gull folded wings are bone-folded spread wings rather than separately modelled folded coverts; from</li>
+</ul>
+<p>behind the charcoal primaries cross neatly over the rump, from the front the folded wing sits as a grey mantle over the back.</p>
+<ul>
+<li>Walk reference speeds assume in-place root motion at constant velocity; engine terrain slopes/speeds</li>
+</ul>
+<p>need proportional <code>timeScale</code> adjustment.</p></article>
+<footer class="doc-foot"><a href="../../index.html#evidence">Back to the showcase</a> · Benchmark 03 · 16 Dec 2026</footer></main></body></html>

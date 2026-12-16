@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playbook findings — Benchmark 03</title><link rel="stylesheet" href="docs.css"></head><body>
+<header class="doc-top"><a href="../../index.html#evidence">← Benchmark 03</a><span>EVIDENCE LIBRARY</span></header>
+<main class="doc-page"><p class="doc-kicker">WHAT WE LEARNED</p><h1>Playbook findings</h1><article class="md"><h1>What Benchmark 03 taught the studio</h1>
+<p>Seven findings from running three V3 rebuilds through one producer, seven specialist builders and eight blind critic passes (plus a reliability re-test). Each finding names the evidence behind it and the rule it becomes.</p>
+<hr>
+<h2>1. The biggest quality jumps came from changing the system, not polishing it</h2>
+<p><strong>Evidence.</strong></p>
+<ul>
+<li><strong>CALA LUME:</strong> V1/V2 shared the same blocky square. V3 replaced it with 34 authored Forma assets (12 architecture, 22 harbour/props), 8,409 named parts, painted ground/sky, a harbour, and 4 perched + 2 gliding gulls. Blind critics scored V3 77–78 vs V2 57–62 in the same packs — the largest version-to-version delta in the run. Both critics still put the <em>Alba</em> reference at 90–91.</li>
+<li><strong>MARGINE:</strong> V2’s teal overlay covered its best render. V3 moved to a split paper rail plus full-bleed plates, and rebuilt dossiers as book spreads and the tidal idea as a drafted, playable instrument. Blind critics scored V3 78–81 vs V2 76–77.</li>
+<li><strong>AUBE:</strong> The first V3 cut kept a black odometer/dial interlude and clear-looking macro. Both critics scored it <strong>below V2</strong> (75/81 vs 83/87). Deleting the odometer and rebuilding S4 + re-lighting S3 moved one fresh critic to rank V3 first.</li>
+</ul>
+<p><strong>Rule:</strong> When a critic says “this item looks borrowed / from another film”, remove the device and rebuild the transition from the material you already own. Do not re-skin it.</p>
+<hr>
+<h2>2. Blind, neutral packs produce actionable criticism — but stills hide motion, sound and bugs</h2>
+<p><strong>Evidence.</strong></p>
+<ul>
+<li>Benign labels worked: neither CALA critic knew which build was which, and both ranked V3 &gt; V2 &gt; V1. MARGINE critics put V3 &gt; V2 &gt; V1 and independently identified the hero datum collision and mobile clipping before flags from the producer.</li>
+<li>Still-only limits were explicit in every critique: AUBE critics scored “animation inferred (±1.5)” and flagged a black frame that technical QA measured as absent (0 black segments in 624 frames). CALA critics scored animation 50–68 while saying motion was unjudgeable, and one AUBE critic read mid-wipe frames (“Kent.”, “MINUI T”) as typos.</li>
+<li>Because the first post-fix AUBE prompt accidentally still pointed at the <em>pre-fix</em> folder, two extra critics re-reviewed the old pack. We kept that as a <strong>reliability re-test</strong> (same source frames, fresh critics: V3 79 and 71 vs 81 and 75 on the first pass) rather than mislabelling it post-fix, and launched a corrected pass on the real post-fix pack.</li>
+</ul>
+<p><strong>Rule:</strong> Critics see stills; QA sees time. Never present critic numbers as proof that motion, audio, screen readers, frame-rate or link targets work. Always verify that a “fresh” blind folder is actually the new folder (check manifest + frame hashes) before interpreting scores.</p>
+<hr>
+<h2>3. Same-model critics disagree, and the disagreement is the useful part</h2>
+<p><strong>Evidence.</strong></p>
+<ul>
+<li>CALA: Character 78 vs 66 (integrated charm vs a semi-realistic cat in a painterly world); Animation 68 vs 50. Both agreed on the Alba gap.</li>
+<li>MARGINE: Craftsmanship 78 vs 72 (critic 2 weighted mobile panning and illustrative figures more heavily); both ranked V3 first.</li>
+<li>AUBE final pass 2: one critic ranked V3 #1, the other ranked V2 #1. One called V3 “the single pack closest to a genuinely exceptional launch film”; the other scored material 66 and typography 64.</li>
+</ul>
+<p><strong>Rule:</strong> Report two scores and the reasons, never average them into one comfortable number. Disagreements point to the exact craft axes where owner taste must decide.</p>
+<hr>
+<h2>4. One GPU lock prevented crashes but needed FIFO fairness to prevent starvation</h2>
+<p><strong>Evidence.</strong></p>
+<ul>
+<li>The first <code>gpu-run</code> implementation used a single queue file and re-acquired opportunistically; under 3–4 concurrent agents a renderer could wait many minutes while newer jobs jumped ahead. Two child sessions timed out repeatedly waiting for the lock, and the AUBE P1/P2 renders stalled near the end.</li>
+<li>Fixed mid-run to timestamped ticket files (<code>t&lt;epoch&gt;-&lt;rand&gt;-&lt;pid&gt;</code>) served in FIFO order; stale locks recovered by PID liveness. After the fix, surviving render jobs completed in order.</li>
+<li>Cooling/queue rule: never edit a shell script while another process executes it. One live edit produced a transient <code>rc=1</code> after all frames had been written; no data was lost, but the script was re-run from a new path.</li>
+</ul>
+<p><strong>Rule:</strong> On a 24 GB unified-memory machine one Cycles job at a time is mandatory; the queue must be FIFO and scripts immutable while running.</p>
+<hr>
+<h2>5. Producer takeover is a feature — if the registry records it honestly</h2>
+<p><strong>Evidence.</strong></p>
+<ul>
+<li><strong>AUBE P1:</strong> the child polished material test v12 for hours without starting final frames. The producer stopped it, rendered all 156 frames using its finalized script, applied the overlay, fixed a non-executable encode script (<code>zsh scripts/encode.sh</code>) and encoded the 6.5 s prototype.</li>
+<li><strong>AUBE P2:</strong> the original child hung twice at a provider step; a replacement child completed the scene but ran out of time under GPU starvation without producing the MP4. The producer ran its pipeline, rendered 168 frames and encoded the 7.0 s prototype.</li>
+<li>The registry still showed AUBE-P1/P2 as incomplete children; the report and usage summary count producer takeovers separately.</li>
+</ul>
+<p><strong>Rule:</strong> Give builders a hard time box and a required final artifact. If a builder stalls or stops after source work, the producer finishes the render — and records the takeover rather than pretending the child delivered.</p>
+<hr>
+<h2>6. The V2 showcase failed on evidence discipline; V3 treats labels and durations as testable facts</h2>
+<p><strong>Evidence from V2’s showcase problems addressed here:</strong></p>
+<ul>
+<li>V1/V2/V3 labels are generated from <code>production/scores.json</code> and private manifests, not typed by hand per card; the overview separates <strong>owner baseline</strong> percentages from <strong>AI blind critic</strong> /100 scores in adjacent columns with explicit headers.</li>
+<li>All final screenshots and films were captured <strong>after</strong> the last code/render change. MARGINE’s 42 stills and walkthrough were re-captured after the datum-tag and mobile-caption fixes; CALA’s 28 stills and 36.6 s walkthrough were captured from the final V3 build; AUBE’s film is the post-fix 26.0 s mux.</li>
+<li>Durations are stated from <code>ffprobe</code>: AUBE final 26.0 s; P1 6.5 s; P2/P3 7.0 s; MARGINE walkthrough 26.8 s; CALA walkthrough 36.6 s.</li>
+<li>Media QA is automated: <code>verify_media.py</code> checks resolution/fps/duration, black and freeze segments; <code>qa-web.mjs</code> checks overflow, console/page errors, failed requests, broken images and alt text at 1440 and 390 px. CALA’s WebGL fallback was verified by inducing a real renderer failure.</li>
+</ul>
+<p><strong>Rule:</strong> Every public numeric or comparative claim should be traceable to a generated JSON/manifest or a probe. Re-capture after the last edit, and say “pre-fix” when a score predates a fix.</p>
+<hr>
+<h2>7. Infrastructure should be extracted after the work, tested in review clones, and proposed as small patches</h2>
+<p><strong>Evidence.</strong></p>
+<ul>
+<li>The run produced six reusable assets: <code>agentctl.mjs</code> (pinned-model orchestration + registry), FIFO <code>gpu-run</code>, <code>blind_pack.py</code> (neutral shuffled evidence packs + private manifests), <code>qa-web.mjs</code>, <code>verify_media.py</code>, <code>usage-summary.py</code>, plus reusable skills and templates in <code>infrastructure/</code>.</li>
+<li>Existing systems were audited read-only. Five git-format patches were generated and applied/tested in temporary review clones only — none merged into production repositories.</li>
+<li>Limitations found and recorded: same-model critics are not external authorities; <code>qa-web.mjs</code> must scroll once to trigger lazy images before checking (fixed during this run); a Python <code>http.server</code> on macOS handled only one request at a time, so local QA was re-run after serialising asset load; <code>earshot</code> local critique is honest about synthetic timbre.</li>
+</ul>
+<p><strong>Rule:</strong> Wrap only what repeatedly hurt. Test patches in throwaway clones. Never merge into production from an autonomous benchmark run.</p>
+<hr>
+<h2>What we would change next run</h2>
+<ol>
+<li><strong>Motion review by critics:</strong> supply short muted frame-strips or contact sheets at higher time density, and separately record human/owner playback notes. Stills alone cannot judge easing, pacing or transitions.</li>
+<li><strong>AUBE product continuity:</strong> one canonical Minuit 01 mesh shared by room, macro and exploded views; spectral caustics or at least path-traced refractive caustics for the lens.</li>
+<li><strong>CALA LUME:</strong> unify shoreline/harbour materials and add at least one human resident from the same painted language; capture the gulls and non-cat life in the critic pack.</li>
+<li><strong>MARGINE:</strong> replace the weakest figures/trees in the plates with photographic-grade matte or tighter crops; add real plans and material studies to dossiers rather than more captions.</li>
+<li><strong>Faster projects:</strong> make child agents prove a final artifact in the first half of their budget, and shorten the GPU test loop (proxy resolution before full 1080p).</li>
+<li><strong>Usage accounting:</strong> capture per-session token/cost from the streamed logs automatically (already in <code>usage-summary.py</code>) and avoid relying on global OpenCode stats that mix other sessions.</li>
+</ol>
+<hr>
+<h2>Bottom line</h2>
+<p>The model produced the biggest gains when <strong>the workflow changed what it could do</strong>: parallel isolated builders with real ownership, blind adversarial review on neutral packs, a rendered artifact required from every prototype, and the producer willing to delete its own favorite graphic and re-light a scene. Raw “try harder” polish on the same structure did not close the gap — and two fresh blind critics still place CALA LUME below the Alba bar and split on AUBE. Owner acceptance is the next gate, not a higher AI score.</p></article>
+<footer class="doc-foot"><a href="../../index.html#evidence">Back to the showcase</a> · Benchmark 03 · 16 Dec 2026</footer></main></body></html>

@@ -1,0 +1,163 @@
+[
+  {
+    "name": "house_ochre",
+    "title": "Ochre house \u2014 gable roof, cobalt shutters, balcony",
+    "glb": "assets/glb/house_ochre.glb",
+    "forma": "forma/house_ochre.forma",
+    "preview": "assets/renders/house_ochre.png"
+  },
+  {
+    "name": "house_cream",
+    "title": "Cream house \u2014 flat roof, pergola terrace, sage shutters",
+    "glb": "assets/glb/house_cream.glb",
+    "forma": "forma/house_cream.forma",
+    "preview": "assets/renders/house_cream.png"
+  },
+  {
+    "name": "house_coral",
+    "title": "Coral house \u2014 gable roof, cream shutters, balcony",
+    "glb": "assets/glb/house_coral.glb",
+    "forma": "forma/house_coral.forma",
+    "preview": "assets/renders/house_coral.png"
+  },
+  {
+    "name": "house_azure",
+    "title": "Azure house \u2014 flat roof, cobalt joinery, roof pergola",
+    "glb": "assets/glb/house_azure.glb",
+    "forma": "forma/house_azure.forma",
+    "preview": "assets/renders/house_azure.png"
+  },
+  {
+    "name": "house_rose",
+    "title": "Rose house \u2014 gable roof, cobalt shutters, balcony",
+    "glb": "assets/glb/house_rose.glb",
+    "forma": "forma/house_rose.forma",
+    "preview": "assets/renders/house_rose.png"
+  },
+  {
+    "name": "house_sage",
+    "title": "Sage house \u2014 flat roof, ochre door, flower boxes",
+    "glb": "assets/glb/house_sage.glb",
+    "forma": "forma/house_sage.forma",
+    "preview": "assets/renders/house_sage.png"
+  },
+  {
+    "name": "house_lume",
+    "title": "Caff\u00e8 Lume \u2014 caf\u00e9 storefront, flat roof, pergola",
+    "glb": "assets/glb/house_lume.glb",
+    "forma": "forma/house_lume.forma",
+    "preview": "assets/renders/house_lume.png"
+  },
+  {
+    "name": "house_terra",
+    "title": "Terracotta house \u2014 gable roof, teal shutters",
+    "glb": "assets/glb/house_terra.glb",
+    "forma": "forma/house_terra.forma",
+    "preview": "assets/renders/house_terra.png"
+  },
+  {
+    "name": "chapel",
+    "title": "Chapel of San Lorenzo \u2014 arch door, oculus, bell gable",
+    "glb": "assets/glb/chapel.glb",
+    "forma": "forma/chapel.forma",
+    "preview": "assets/renders/chapel.png"
+  },
+  {
+    "name": "campanile",
+    "title": "Campanile \u2014 slim belfry tower",
+    "glb": "assets/glb/campanile.glb",
+    "forma": "forma/campanile.forma",
+    "preview": "assets/renders/campanile.png"
+  },
+  {
+    "name": "fountain",
+    "title": "Majolica fountain \u2014 octagonal stone basin, two bowls",
+    "glb": "assets/glb/fountain.glb",
+    "forma": "forma/fountain.forma",
+    "preview": "assets/renders/fountain.png"
+  },
+  {
+    "name": "olive_planter",
+    "title": "Octagonal stone tree planter with rim",
+    "glb": "assets/glb/olive_planter.glb",
+    "forma": "forma/olive_planter.forma",
+    "preview": "assets/renders/olive_planter.png"
+  },
+  {
+    "name": "cafe_set_a",
+    "title": "Bistro table, two chairs, espresso cups",
+    "glb": "assets/glb/cafe_set_a.glb",
+    "forma": "forma/cafe_set_a.forma",
+    "preview": "assets/renders/cafe_set_a.png"
+  },
+  {
+    "name": "cafe_set_b",
+    "title": "Bistro table, two chairs, espresso cups",
+    "glb": "assets/glb/cafe_set_b.glb",
+    "forma": "forma/cafe_set_b.forma",
+    "preview": "assets/renders/cafe_set_b.png"
+  },
+  {
+    "name": "street_lamp",
+    "title": "Iron street lantern with warm glass",
+    "glb": "assets/glb/street_lamp.glb",
+    "forma": "forma/street_lamp.forma",
+    "preview": "assets/renders/street_lamp.png"
+  },
+  {
+    "name": "wall_lantern",
+    "title": "Wall-mounted lantern (origin at wall bracket centre)",
+    "glb": "assets/glb/wall_lantern.glb",
+    "forma": "forma/wall_lantern.forma",
+    "preview": "assets/renders/wall_lantern.png"
+  },
+  {
+    "name": "awning_cafe",
+    "title": "Striped canvas caf\u00e9 awning with valance and slim posts",
+    "glb": "assets/glb/awning_cafe.glb",
+    "forma": "forma/awning_cafe.forma",
+    "preview": "assets/renders/awning_cafe.png"
+  },
+  {
+    "name": "crates",
+    "title": "Stacked wooden market crates",
+    "glb": "assets/glb/crates.glb",
+    "forma": "forma/crates.forma",
+    "preview": "assets/renders/crates.png"
+  },
+  {
+    "name": "boat",
+    "title": "Gozzo fishing boat \u2014 pointed bow, thwarts, bow lantern",
+    "glb": "assets/glb/boat.glb",
+    "forma": "forma/boat.forma",
+    "preview": "assets/renders/boat.png"
+  },
+  {
+    "name": "noticeboard",
+    "title": "Village noticeboard with little pitched roof",
+    "glb": "assets/glb/noticeboard.glb",
+    "forma": "forma/noticeboard.forma",
+    "preview": "assets/renders/noticeboard.png"
+  },
+  {
+    "name": "arch_gate",
+    "title": "Freestanding limestone arch gateway",
+    "glb": "assets/glb/arch_gate.glb",
+    "forma": "forma/arch_gate.forma",
+    "preview": "assets/renders/arch_gate.png"
+  },
+  {
+    "name": "cat",
+    "title": "Curled orange tabby cat (bench-scale)",
+    "glb": "assets/glb/cat.glb",
+    "forma": "forma/cat.forma",
+    "preview": "assets/renders/cat.png"
+  },
+  {
+    "name": "bench",
+    "title": "Limestone bench with two legs",
+    "glb": "assets/glb/bench.glb",
+    "forma": "forma/bench.forma",
+    "preview": "assets/renders/bench.png"
+  }
+]

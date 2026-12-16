@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUBE prototype 1 — material choreography — Benchmark 03</title><link rel="stylesheet" href="docs.css"></head><body>
+<header class="doc-top"><a href="../../index.html#evidence">← Benchmark 03</a><span>EVIDENCE LIBRARY</span></header>
+<main class="doc-page"><p class="doc-kicker">PROTOTYPE DOSSIER</p><h1>AUBE prototype 1 — material choreography</h1><article class="md"><h1>AUBE V3 · Prototype 1 — Le Verre Se Souvient (Material Choreography)</h1>
+<p><strong>Deliverable:</strong> <code>P1_LeVerreSeSouvient_1080p.mp4</code> — 6.5 s · 1920×1080 · 24 fps · 156 frames · H.264 High / yuv420p / faststart <strong>Product:</strong> AUBE <strong>Minuit 01</strong> — satin-brass ring (Ø 0.46 m, 38 mm band, 50 mm deep) split into three 120° arcs, three slim spokes, polished inner bezel, hand-blown honey-amber glass triplet (Ø 0.296 m), vertical filament capsule (Ø 0.038 × 0.10 m), travertine drum base (Ø 0.22 m, h 0.09 m) with knurled brass dial, total height 0.62 m.</p>
+<hr>
+<h2>1. Concept</h2>
+<p>The film treats Minuit 01 as a <strong>material score</strong> rather than a rendered room. One continuous macro lens follows the lamp assembling itself around the light: a curved amber glass triplet floats in an ink-blue void, three satin-brass arcs fly in along weighted, curved paths and magnetically seat one after another, the glass turns 120° and fans open into three petal-like layers while a warm beam throws a honey caustic net across dark travertine, then the stem and travertine drum rise from a dock, the filament capsule drops into the open triplet and ignites — collapsing the caustic net into one focused honey ellipse — before the head turns into a three-quarter hero angle. The single end mark <code>AUBE — MINUIT 01</code> fades in lower-left over the last 0.4 s.</p>
+<p>Design rules followed:</p>
+<ul>
+<li><strong>Palette:</strong> deep ink-blue / charcoal void + neutral travertine + honey-amber glass + satin gold brass. No peach room grade, no brown haze.</li>
+<li><strong>Glass reads as glass:</strong> three separate closed glass meshes with real transmission (IOR 1.492 / 1.475 / 1.458 → slightly different dispersion per layer), volumetric absorption (deep amber on long paths, clear honey in direct transmission), curved meniscus faces (8.5 mm centre, 3 mm rim, 24 mm triplet stack), 20 inclusions/bubbles per layer, polished bevels, and strip-light reflections. A camera-only additive shaft and a soft emissive honey halo sit behind the ring; area lights are excluded from transmission rays so the lens refracts the void and halo rather than a flat softbox.</li>
+<li><strong>Brass reads as brass:</strong> metallic Principled BSDF, radial anisotropy, UV-like brushed streaks along each arc + micro-bump, three slightly different patina ranges (satin arcs, polished bezel/dial/caps, satin stem).</li>
+<li><strong>Light is choreographed:</strong> back halo, key strips, cool rim, warm top/back rims, beam spot, contact point-light glints, filament point light, bloom in the compositor (AgX Medium High Contrast).</li>
+</ul>
+<h2>2. Timeline (24 fps, 156 frames)</h2>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Beat</th><th>What happens</th></tr></thead><tbody><tr><td>0.00–1.20 s</td><td><strong>Stillness / weight</strong></td><td>Macro on the amber triplet floating ~28 mm above the dark travertine plinth/dock. Damped settle (8.2° → 0° twist, 3.6° nod), slow vertical bob, warm halo behind, tiny brass dust motes, a single warm-white key-strip highlight + cool rim trace the glass bevel and amber edge. Camera drifts left→right with a slow push and subtle roll.</td></tr><tr><td>1.20–2.80 s</td><td><strong>Brass arrives and locks</strong></td><td>Head lifts 0.18 → 0.39 m (eased with tiny overshoot) while the camera pulls back and arcs right. Three arc+bezel+spoke assemblies fly in on cubic Bézier paths: lower-left (launch 1.08 s, snap <strong>1.68 s</strong>), lower-right (1.26 s, snap <strong>1.86 s</strong>), top (1.44 s, snap <strong>2.04 s</strong>). Travel accelerates with u^2.5, overshoots 5.5 % radially and ~6° in-plane, then micro-oscillates at ~7.7 Hz (period 0.13 s) and settles. Each contact fires a point-light glint and kicks the glass with a damped tilt impulse.</td></tr><tr><td>2.80–4.30 s</td><td><strong>Refraction / material transformation</strong></td><td>Warm beam spot sweeps in from upper-right (2.72–3.20 s) with a faint additive shaft. Glass anticipates −10° (2.64–2.84 s), rotates 130° to land at <strong>+120°</strong> (2.84–3.54 s, 3.6° overshoot), while the triplet first slides out along the lens axis (2.96–3.52 s) and then fans open sideways/tilts ±20° like petals (3.20–3.90 s). A procedural honey caustic net (ray-traced from three rippled phase layers, 3-channel dispersion fringe) sweeps across the plinth, with prismatic edges. Camera arcs right→left at a higher angle so glass, dock and caustic are all in frame.</td></tr><tr><td>4.30–5.50 s</td><td><strong>Ignition</strong></td><td>Stem + travertine drum rise out of the circular dock (4.30–4.92 s, ease-out cubic, tiny settle) and the ring seats on the saddle (dock glint + micro-tilt at 4.92 s). The filament capsule descends from off-frame (4.56–5.08 s, tiny lock bounce/glint at 5.08 s). Ignition ramps 5.02–5.26 s with 10 % overshoot: core + helix emission, warm point light, bloom, glass layers pull in ~8 %. Caustic net fades/collapses as the focused honey ellipse (with caustic core + soft halo) grows under the lamp. Camera pushes back in and lowers to the hero setup.</td></tr><tr><td>5.50–6.50 s</td><td><strong>Settle / lockup</strong></td><td>Head yaws 0 → 13.4° + 0.35° residual drift (5.36–6.06 s, eased-inertia with 2° overshoot), camera arcs with heavy Hermite easing, focus pool breathes subtly. <code>AUBE — MINUIT 01</code> (Archivo tracked small caps, bone-white) fades in lower-left 5.86–6.26 s and holds.</td></tr></tbody></table></div>
+<p>Optional non-musical foley bed (procedural, local): airy whooshes, glass/brass contact pings, low thunks at 1.68 / 1.86 / 2.04 / 4.92 / 5.08 s, glass shimmer during rotation, warm ignition bloom. Peak −1.6 dBFS, mean −26 dB.</p>
+<h2>3. Technical setup</h2>
+<ul>
+<li><strong>Renderer:</strong> Blender 5.2.5 LTS, Cycles, Metal GPU (M4 Pro 20-core), OIDN denoise (<code>RGB_ALBEDO_NORMAL</code>, High quality, GPU), AgX Medium High Contrast, exposure +0.10.</li>
+<li><strong>Samples:</strong> 16 max, adaptive threshold 0.05, min 8. Bounces: max 8, transmission 8, glossy 4, diffuse 2, transparent 8, volume 0; caustic ray paths disabled (caustics are authored emission overlays for determinism/noise control); sample clamp indirect 5.0.</li>
+<li><strong>Image:</strong> 1920×1080, 24 fps, PNG 8-bit, persistent data on. Compositor: Bloom (Threshold 0.95, Strength 0.30, Size 0.50, warm tint).</li>
+<li><strong>Geometry budget:</strong> ~80 k verts total (3 glass shells with 104×~42 rings + 60 bubble spheres, 9 brass parts, stand + capsule + 34 shared-mesh dust icospheres, cyclorama, additive beam ribbon, 2 emissive cards).</li>
+<li><strong>Source of truth:</strong> <code>scripts/scene.py</code> (scene, materials, choreography, camera, light, per-frame state, CLI stills/frames). <code>scripts/gen_textures.py</code> generates the original caustic/beam/glow maps with NumPy (no external assets). <code>scripts/render_frames.py</code> is the resumable 1080p driver calling <code>gpu-run</code>. <code>scripts/post_overlay.py</code> adds the end mark; <code>scripts/make_contact_sheet.py</code>; <code>scripts/encode.sh</code>; <code>scripts/make_sfx.py</code>.</li>
+<li><strong>Reproduce:</strong></li>
+</ul>
+<pre><code>  /Applications/Blender.app/Contents/Resources/5.2/python/bin/python3.13 scripts/gen_textures.py
+  /Applications/Blender.app/Contents/Resources/5.2/python/bin/python3.13 scripts/make_sfx.py
+  python3 scripts/render_frames.py                 # 1080p resumable, wraps gpu-run
+  python3 scripts/post_overlay.py --in frames --out final_frames
+  zsh scripts/encode.sh
+  python3 scripts/make_contact_sheet.py</code></pre>
+<h2>4. Render time and budget</h2>
+<p>[FILL_AFTER_FINAL]</p>
+<h2>5. Iteration evidence (visual checks)</h2>
+<p>Stills at 960×540 were inspected with the image reader across eleven iterations (<code>tests/v1</code> … <code>tests/v11</code>). Key fixes driven by looking:</p>
+<ol>
+<li>v1: exposure/lights ~5× too hot, glass washed peach, blue background too bright.</li>
+<li>v2–v3: added scene-responsive halo, separated plinth/camera, but lens was flat peach.</li>
+<li>v4–v5: rebuilt glass as curved meniscus triplet; diagnosed residual flatness.</li>
+<li>v6–v7: full-frame review of six beats; discovered area light emitter seen through glass, grazing-angle plinth sheen, hero/base cropped, caustics too pastel/iridescent, demo fan unreadable, base/dial too plain.</li>
+<li>v8: disabled area-light visibility to transmission rays → real glass refraction appeared; matte plinth removed sheen.</li>
+<li>v9: two-phase petal fan (+x/z offsets, ±20° tilts), caustic honey tuning — geometry read well but lights too dim with broad softboxes hidden from glossy.</li>
+<li>v10: split diffuse fill (large, invisible to glossy) from narrow key strips; re-enabled back/rim lights; recentered halo; hero lockup confirmed with text overlay test (<code>tests/hero_text_v10.jpg</code>).</li>
+<li>v11: moved warm halo behind the lens axis for honey transmission in the stillness macro, deepened brass, warmed the key strip reflection — final look used for the film.</li>
+</ol>
+<h2>6. Verification</h2>
+<p>[FILL_AFTER_FINAL]</p>
+<h2>7. Limitations / notes</h2>
+<ul>
+<li><strong>Real vs authored caustics:</strong> the glass is physically refractive and refractive caustics are enabled at the light-transport level, but the readable honey caustic net and collapsed ellipse on the plinth are <em>authored emission overlays</em> (ray-traced offline from rippled phase layers) so that they are crisp, controllable and noise-free at 16 samples. This is a deliberate cinematic cheat, not a pure path-traced caustic.</li>
+<li><strong>Fake volumetrics:</strong> the beam shaft is an additive camera-only ribbon with a generated gradient, not a participating medium.</li>
+<li><strong>Bubbles:</strong> bubbles are modeled as small luminous frosted spheres inside the glass shells (emission 0.22) so they read as inclusions at 1080p without noisy nested-dielectric caustics.</li>
+<li><strong>Glass triplet thickness:</strong> assembled centre envelope ≈ 24 mm; fanned petals protrude beyond the bezel depth to read as a fan. Capsule Ø 38 mm (nominal 40 mm) so it clears the fanned front lens at ignition.</li>
+<li><strong>No real motion blur:</strong> fast arriving arcs are rendered at 24 fps without sub-frame blur; the motion is readable frame-by-frame, though a future pass could add vector/Cycles motion blur for the 0.5 s arrivals.</li>
+<li><strong>CPU/system PIL</strong> is used only for post overlay, contact sheet and verification; all 3D rendering is Blender/Cycles.</li>
+<li><strong>Audio</strong> is a subtle procedural foley bed, not music; if undesired, the silent film can be re-encoded by the same script after removing <code>assets/audio/p1_sfx_mix.wav</code>.</li>
+<li><strong>Render queue:</strong> shared GPU queue waits between <code>gpu-run</code> invocations varied from seconds to ~8 minutes; they are queue latency, not render time.</li>
+</ul></article>
+<footer class="doc-foot"><a href="../../index.html#evidence">Back to the showcase</a> · Benchmark 03 · 16 Dec 2026</footer></main></body></html>

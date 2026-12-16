@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cala Lume — One hour before the passeggiata</title>
+  <meta name="description" content="Cala Lume is an explorable, stylised Mediterranean island square at golden hour — modelled in Forma, built for the web.">
+  <meta name="theme-color" content="#173a4e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23163a50'/%3E%3Ccircle cx='32' cy='27' r='13' fill='%23ffb45c'/%3E%3Cpath d='M8 45c8-6 16-6 24 0s16 6 24 0' fill='none' stroke='%2354c7cf' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="Interactive 3D view of the Cala Lume village square. Use W A S D to walk and drag to look around."></canvas>
+  <div class="scene-vignette" aria-hidden="true"></div>
+  <div class="scene-grade" aria-hidden="true"></div>
+
+  <div class="ui">
+    <header class="hud-top">
+      <a class="hud-brand" href="#" aria-label="Cala Lume">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="21" stroke="currentColor" stroke-width="1.2" opacity=".55"/><circle cx="22" cy="20" r="8.5" fill="#ffb45c"/><path d="M6 30c5-3.5 10-3.5 15 0s11 3.5 17 0" stroke="#fff6e6" stroke-width="2" stroke-linecap="round"/><path d="M8 35.5c4.5-3 9.5-3 14 0s10 3 15 0" stroke="#fff6e6" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></svg>
+        </span>
+        <span class="brand-text">
+          <b>CALA LUME</b>
+          <small>Piazza di San Lorenzo · Favignana · 19:10</small>
+        </span>
+      </a>
+      <div class="hud-actions">
+        <button class="hud-btn hud-btn-primary" id="btnTour" type="button"><i aria-hidden="true">▶</i><span>Guided stroll</span></button>
+        <button class="hud-btn" id="btnCards" type="button"><span class="mini-stamp" aria-hidden="true"></span>Postcards <b id="cardCount">0/6</b></button>
+        <button class="hud-btn hud-btn-quiet" id="btnStats" type="button" aria-label="Toggle scene statistics">Stats</button>
+      </div>
+    </header>
+
+    <div class="hud-caption">
+      <p class="caption-eyebrow"><span class="sun-dot"></span>An island square, one hour before the passeggiata</p>
+      <h1>Wander slowly.<br><em>The light does the rest.</em></h1>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="look-hint" id="lookHint">
+        <span><b>W A S D</b> wander</span><i></i><span><b>Drag</b> to look</span><i></i><span><b>Shift</b> hurry</span><i></i><span><b>E</b> read postcard · pet Milo</span>
+      </div>
+      <div class="hud-signature">
+        <span>38°07′N 13°22′E</span><i></i><span>Forma-modelled · Three.js</span>
+      </div>
+    </div>
+
+    <div class="first-hint" id="firstHint">
+      <span class="hint-hand" aria-hidden="true">✥</span>
+      <span><b>Drag anywhere</b> to look around — <b>W A S D</b> to walk into the square</span>
+      <button type="button" id="dismissHint" aria-label="Dismiss hint">✕</button>
+    </div>
+
+    <button class="prompt" id="prompt" type="button" aria-live="polite">
+      <span class="prompt-key">E</span><span id="promptLabel">Read postcard</span><span class="prompt-arrow">↗</span>
+    </button>
+
+    <div id="joystick" aria-hidden="true"><div id="joystickKnob"></div></div>
+
+    <aside class="stats-panel" id="stats" aria-label="Scene statistics">
+      <p class="stats-title">Square ledger <span>live</span></p>
+      <dl>
+        <div><dt>FPS</dt><dd id="statFps">—</dd></div>
+        <div><dt>Triangles</dt><dd id="statTris">—</dd></div>
+        <div><dt>Draw calls</dt><dd id="statCalls">—</dd></div>
+        <div><dt>Your position</dt><dd id="statPos">—</dd></div>
+      </dl>
+      <p class="stats-foot">34 V3 Forma GLB assets, ~900 hand-modelled parts each for the hero buildings; Milo the cat, seagulls, gozzi &amp; shader sea.</p>
+    </aside>
+
+    <aside class="collection" id="collection" aria-hidden="true" aria-label="Postcard collection">
+      <div class="col-head"><div><p>Collected postcards</p><h2>Six small stories<br><em>from one square.</em></h2></div><button id="colClose" type="button" aria-label="Close postcards">✕</button></div>
+      <div class="col-list" id="collectionList"></div>
+      <p class="col-foot">Walk close to a place and press <b>E</b> — or tap the prompt — to read its postcard. Find Milo on the quay bench and press <b>E</b> to pet him.</p>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <!-- Postcard modal -->
+  <div class="postcard-modal" id="postcard" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Postcard from Cala Lume">
+    <div class="pc-backdrop"></div>
+    <article class="pc-card">
+      <button class="pc-close" id="pcClose" type="button" aria-label="Close postcard">Close <i>✕</i></button>
+      <div id="postcardBody"></div>
+    </article>
+  </div>
+
+
+  <!-- Designed static fallback when WebGL is unavailable or lost -->
+  <section class="fallback" id="fallback" hidden aria-live="polite">
+    <div class="fallback-art" aria-hidden="true">
+      <div class="fb-sun"></div><div class="fb-hills"></div><div class="fb-houses"><i></i><i></i><i></i><i></i><i></i></div><div class="fb-sea"></div>
+    </div>
+    <div class="fallback-panel" role="alert">
+      <p class="fb-kicker">CALA LUME · Piazza di San Lorenzo · Favignana · 19:10</p>
+      <h2>The square is still here —<br><em>just shown as a postcard.</em></h2>
+      <p class="fb-msg">This device could not open the live 3D view. <span id="fallbackReason"></span></p>
+      <button type="button" class="fb-retry" id="fallbackRetry">Try again</button>
+      <p class="fb-foot">Six postcards · the fountain, the chapel, Caffè Lume, the olive tree, the quay and Milo — all waiting when 3D is available.</p>
+    </div>
+  </section>
+
+  <!-- Loading curtain -->
+  <div class="loader" id="loader">
+    <div class="loader-sun" aria-hidden="true"></div>
+    <div class="loader-inner">
+      <p class="loader-top">CALA LUME V3 <span>— piazza &amp; cove at golden hour</span></p>
+      <h2>The hour the stone<br><em>turns gold.</em></h2>
+      <div class="loader-track"><i id="loaderBar"></i></div>
+      <p class="loader-note" id="loaderNote">Mixing the limewash…</p>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <script src="dist/app.js"></script>
+</body>
+</html>

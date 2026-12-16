@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integration proposals — Benchmark 03</title><link rel="stylesheet" href="docs.css"></head><body>
+<header class="doc-top"><a href="../../index.html#evidence">← Benchmark 03</a><span>EVIDENCE LIBRARY</span></header>
+<main class="doc-page"><p class="doc-kicker">REVIEW ONLY — NOTHING MERGED</p><h1>Integration proposals</h1><article class="md"><h1>Proposed integration into existing workflows (review only — nothing merged)</h1>
+<p>All changes are prepared as reviewable patches under <code>infrastructure/patches/</code> and as this self-contained kit. No active production repo or branch was modified. Apply only after owner review.</p>
+<h2>1. I am Muslim — Salam City (active production — DO NOT modify now)</h2>
+<p><strong>Where it benefits</strong></p>
+<ul>
+<li><strong>3D/Forma asset production</strong>: <code>forma-v3</code> kit patterns (bevelled stone plinths, tiled roof rows, layered shutters, seeded variation) offer tested recipes for Salam City's Forma-mandatory buildings and props.</li>
+<li><strong>Character quality gates</strong>: the Milo V3 workflow (ground-contact check, loop seam frame, action/crossfade sheets, GLB report + three.js loader smoke test) maps directly to Salam City residents and animals.</li>
+<li><strong>Multi-agent asset work</strong>: <code>agentctl</code> + <code>gpu-run</code> prevent the file clobbering and GPU OOM observed when several agents build models concurrently. One writer per asset folder, queue for Blender/Cycles preview renders.</li>
+<li><strong>WebGL fallback + mobile/perf evidence</strong>: checklist from <code>stylised-world-production</code> (designed fallback panel, <code>?fallback=1</code>, DPR cap/post-processing off on mobile, measured fps/tris/draw calls).</li>
+</ul>
+<p><strong>Proposed, not applied</strong></p>
+<ul>
+<li>No source changes. If approved later: add <code>inference/creative-studio-kit</code> as a dev-only submodule/tool folder, open a branch <code>chore/bench03-infra-pilot</code> for one prop or one resident as a pilot, and require <code>qa-web</code>-style evidence + visual gate before merge.</li>
+<li>Competition restrictions on other projects are unaffected; The First Time is out of scope.</li>
+</ul>
+<h2>2. AI Creative Production Lab (<code>~/Documents/My Projects/AI Creative Production Lab</code>)</h2>
+<p><strong>Where it benefits</strong> — it already owns <code>labs/motion-engine</code>, <code>labs/cinematics-rendering</code>, <code>labs/code-motion</code>, <code>labs/world</code>, <code>labs/character-animation</code>, <code>labs/compute-performance</code>. <strong>Prepared patch</strong> (<code>patches/ai-creative-production-lab-bench03.patch</code>, branch <code>benchmark-03/studio-orchestration</code>):</p>
+<ul>
+<li>Adds <code>labs/creative-studio/</code> with the benchmark-proven orchestration kit (<code>agentctl</code>, <code>gpu-run</code>, <code>blind_pack</code>, <code>qa-web</code>, skills) as <strong>links + scripts</strong>, not a duplicate motion engine.</li>
+<li>Adds <code>benchmarks/2026-12-16-B03-autonomous-creative-studio.md</code> summarizing measured evidence and pointer to this workspace.</li>
+<li>Keeps E001–E006/M5 untouched.</li>
+</ul>
+<h2>3. Website Concept Library (<code>~/Documents/My Projects/Web Projects/My Dev Portfolio-concept-library</code>)</h2>
+<p><strong>Where it benefits</strong> — concept-site production, hub QA, alpha layer pipeline.</p>
+<ul>
+<li><code>scripts/qa-web.mjs</code> + <code>blind_pack.py</code> slot into its <code>tools/</code> folder for automated overflow/console/H1/alt QA and blind critic packs before publishing.</li>
+<li><code>skills/monograph-website-production</code> adds the split-stage architecture monograph pattern (never overlay the hero; one signature continuous state; 3 prototype directions first; placeholder→final plate swap with re-capture).</li>
+<li><code>skills/reference-led-art-direction</code> formalizes 8–12 reference boards and top-3-weakness translation used by VÉRRO/TERCET/CLATTER/DATUM.</li>
+</ul>
+<p><strong>Prepared patch</strong> (<code>patches/design-system-library-bench03.patch</code>): adds a <code>skills/monograph-website-production</code> pointer in <code>design-system-library</code> (the canonical design repo) rather than adding docs to every concept repo.</p>
+<h2>4. Motion graphics &amp; advertising workflows (<code>video-motion-production</code>, <code>motion-director</code>, freelance ad work)</h2>
+<p><strong>Where it benefits</strong></p>
+<ul>
+<li><code>cinematic-product-motion</code> skill + AUBE prototype triad is directly reusable for product launch pitches: 3 × 6–7 s technique prototypes → selection → 20–30 s film.</li>
+<li><code>gpu-run</code> + resumable plate runner avoids GPU contention during client deadlines; sample/resolution budgets give predictable ETA.</li>
+<li><code>earshot</code> + spectrogram/contact-sheet QA adds an audio review step (not just peak meters).</li>
+<li><code>openmotion</code> local install provides a free HyperFrames-based editable motion studio + 291-template Motion.md library for reference-led pitches (media generation BYOK; none used).</li>
+</ul>
+<p><strong>Prepared patch</strong> (<code>patches/video-motion-production-bench03.patch</code>): adds <code>skills/product-film-prototype-triad/SKILL.md</code> referencing <code>cinematic-product-motion</code> and the new scripts; no existing skills modified.</p>
+<h2>5. App marketing (<code>growth-marketing-playbook</code>, Play Store / App Store assets, motion-director)</h2>
+<p><strong>Where it benefits</strong></p>
+<ul>
+<li>Product-film prototype triad → 9:16 cutdowns from the same Remotion composition; contact sheets + stored shot map make asset variants predictable.</li>
+<li><code>qa-web.mjs</code> for landing-page/App Store screenshot pages (overflow, console, H1, alt, broken images at 390/1440).</li>
+<li>Blind critic packs (neutral labels) before launch to avoid founder bias; owner acceptance remains decisive.</li>
+<li><code>reference-led-art-direction</code> for competitor/reference boards (store screenshots, ads, onboarding flows) — no copied assets.</li>
+</ul>
+<p><strong>Patch</strong> (<code>patches/growth-marketing-playbook-bench03.patch</code>): adds a short <code>skills/creative-asset-review/SKILL.md</code> pointing to blind packs + QA scripts (draft, not merged).</p>
+<h2>6. Portfolio development (<code>my-portfolio</code>)</h2>
+<p><strong>Where it benefits</strong></p>
+<ul>
+<li>Benchmark 03 comparative showcase can be linked as a case study; per-project pages (MARGINE, CALA LUME, AUBE) provide credible process evidence (research → prototypes → iterations → blind critique → QA).</li>
+<li>Export sanitized case-study assets from <code>showcase-v3/</code> only after the credential/path audit; never publish raw child logs or session IDs.</li>
+<li>Reuse <code>monograph-website-production</code> for a project case-study template, and <code>cinematic-product-motion</code> for a sizzle reel of AUBE prototypes + final.</li>
+</ul>
+<p><strong>No code patch prepared</strong> (site is personal production; propose content-only case study after owner approval).</p>
+<h2>7. Rollout order (proposed)</h2>
+<ol>
+<li>Owner reviews <code>infrastructure/</code> kit and the 4 patches; run <code>agentctl</code> + <code>gpu-run</code> smoke in a throwaway folder.</li>
+<li>Merge docs-only patches into playbooks (no runtime risk); keep kit as submodule or copy under <code>AI Creative Production Lab/labs/creative-studio</code>.</li>
+<li>Pilot on one non-competition asset (e.g. a Salam City prop after restrictions clear, or a portfolio case study).</li>
+<li>Adopt in freelance/marketing only after the pilot's QA + usage evidence.</li>
+</ol></article>
+<footer class="doc-foot"><a href="../../index.html#evidence">Back to the showcase</a> · Benchmark 03 · 16 Dec 2026</footer></main></body></html>
